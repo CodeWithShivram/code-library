@@ -1,0 +1,19 @@
+# Architecture decisions
+
+These records describe the design proposed for implementation review.
+
+| Decision | Rationale and follow-up |
+| --- | --- |
+| One npm workspaces repository and lockfile | Keep public, admin, Worker, and shared code independently buildable with a common dependency graph. Preserve the verified toolchain and validate compatibility before adding dependencies. |
+| Static site with a build-time Pagefind index | Public browsing stays available without admin or database access. Approved changes require a successful rebuild before they appear. |
+| D1 drafts and approved Git Markdown | Keep unpublished revisions private, use Git for published history, and track the live artifact by commit SHA. A failed deploy cannot displace the live version. |
+| Separate GitHub Apps for OAuth login and publication | Keep repository writes out of the login flow. Validate the account ID and scope publishing to one repository, a configured branch, and content roots. |
+| Same-origin Pages API proxy with a Worker binding | Use first-party cookies on the free admin hostname. Verify preview isolation and total request costs before deployment. |
+| Stable IDs, immutable published slugs, rollback via a new commit | Keep references, links, and history intact. Confirm the restoration, run normal validation and CI, and update live state after success. |
+| Step 1.5 uses Tailwind 4 through Vite and keeps Astro 7.4.14 | Keep styling in a global CSS entry point with system fonts and theme tokens. Select the Remark processor explicitly, disable raw Markdown HTML, and sanitize output while keeping Shiki's generated colors. |
+| Configure the public origin and Pages base separately | Unset settings support a root local build without SEO URLs. Emit the sitemap and canonical links when the origin is configured. Generate Pagefind from the built HTML and scope the index with page-level markers. |
+| Keep the admin shell local until the server auth boundary exists | BrowserRouter owns the placeholder routes, including sign-in. TanStack Query is configured for future integration. The dashboard makes no requests, shows unavailable data, and contains no credential form or token storage. |
+| Prefer a same-origin admin API base | Default the public Vite setting to `/api`; validate developer overrides. Cloudflare Pages can serve direct SPA routes while a later Worker proxy owns `/api/*`. |
+
+Record any accepted changes to these design decisions when the relevant step
+is implemented and verified.

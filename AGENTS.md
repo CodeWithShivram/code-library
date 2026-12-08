@@ -1,3 +1,20 @@
+# CodeLibrary agent instructions
+
+Read [requirements](docs/REQUIREMENTS.md), [architecture](docs/ARCHITECTURE.md),
+[implementation plan](docs/IMPLEMENTATION_PLAN.md), and [handoff](docs/HANDOFF.md)
+before implementation. Consult the relevant schema, security, testing,
+deployment, and decision records for the approved step.
+
+- Implement one approved step at a time. Keep one logical Git commit per step
+  and honor any pending commit approval. Preserve existing work and staging.
+- Use strict TypeScript, avoid unnecessary dependencies, and verify future
+  dependencies against the working Node.js and Astro versions before installing.
+- Run relevant checks and tests. Update the implementation plan and handoff
+  after each step with evidence, assumptions, blockers, and technical decisions.
+- Use PowerShell-compatible commands. Never push or perform destructive
+  operations without approval.
+- Never create paid resources, expose credentials, or execute uploaded code.
+
 ## Development
 
 When starting the dev server, use background mode:
@@ -7,6 +24,8 @@ astro dev --background
 ```
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+From the monorepo root, start with `npm run dev -- --background` and run management
+commands as `npm run astro -w @code-library/web -- dev status` (or `stop` or `logs`).
 
 ## Documentation
 
