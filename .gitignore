@@ -22,3 +22,38 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Workspace build artifacts
+dist/
+build/
+.astro/
+.vite/
+.cache/
+.turbo/
+
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+
+# Cloudflare local state
+.wrangler/
+
+# Testing artifacts
+coverage/
+playwright-report/
+test-results/
+playwright/.cache/
+
+# Temporary files
+*.tmp
+*.log
+Thumbs.db
