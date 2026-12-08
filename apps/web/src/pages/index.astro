@@ -1,11 +1,27 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import { Content as Sample } from '../components/FoundationSample.md';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const description = 'A free library of coding problems and solutions across programming languages.';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="CodeLibrary" description={description}>
+  <header class="mb-9">
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">CodeLibrary</h1>
+    <p class="mt-3 max-w-xl text-lg text-muted">{description}</p>
+  </header>
+
+  <article
+    class="sample rounded-panel border border-line bg-surface p-5 sm:p-8"
+    aria-labelledby="sample-title"
+    data-pagefind-body
+    data-topic="Algorithms"
+    data-subtopic="Arrays"
+    data-difficulty="Easy"
+    data-tag="TypeScript"
+    data-pagefind-filter="topic[data-topic], subtopic[data-subtopic], difficulty[data-difficulty], tag[data-tag]"
+  >
+    <h2 id="sample-title" class="text-xl font-semibold" data-pagefind-meta="title">Prefix sums</h2>
+    <Sample />
+  </article>
 </Layout>

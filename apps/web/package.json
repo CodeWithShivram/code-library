@@ -7,12 +7,24 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && npm run search:index",
     "preview": "astro preview",
+    "check": "astro check --minimumFailingSeverity warning",
+    "search:index": "pagefind --site dist",
     "astro": "astro"
   },
   "dependencies": {
     "astro": "^7.4.14"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/sitemap": "3.7.7",
+    "@tailwindcss/vite": "4.3.5",
+    "pagefind": "1.6.0",
+    "rehype-sanitize": "6.0.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3"
+  }
 }
