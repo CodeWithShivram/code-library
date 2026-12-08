@@ -2,9 +2,9 @@
 
 ## Current baseline
 
-- Phase 1, Step 1.6 adds `@code-library/admin` alongside `@code-library/web`.
-  The Worker, shared packages, content, root tests, and workflows remain
-  directory placeholders.
+- Phase 1, Step 1.7 adds the local `@code-library/api` Worker alongside
+  `@code-library/admin` and `@code-library/web`. Shared packages, content,
+  root tests, and workflows remain directory placeholders.
 - The verified environment uses Node.js 26.13.1, npm 11.20.0, and Astro
   7.4.14 from the root lockfile. The current Node engine requirement is
   `>=22.23.4`. Keep dependencies and the toolchain stable until compatibility
@@ -72,8 +72,8 @@ All are pinned in the web workspace, with one root lockfile.
 - Local `main` tracks `origin/main` at the GitHub repository
   `CodeWithShivram/code-library`. The remote branch points to the original
   Astro commit `3b51e3a`. The approved migration (`b115507`) and web
-  foundation (`e548662`) are local commits. Documentation and admin changes
-  remain unstaged.
+  foundation (`e548662`) are local commits. The documentation, admin,
+  and Worker foundations each have a separate local commit.
 
 ## Phase 1 release audit
 
@@ -94,10 +94,29 @@ All are pinned in the web workspace, with one root lockfile.
   made. Phase 1 remains open until Steps 1.7 and 1.8 and the release checks
   pass.
 
+## Step 1.7 recovery and verification
+
+- [API](API.md) records the installed versions, startup commands, and response
+  contracts. The Worker integrates into the root build, check, and test
+  commands. Its build uses Wrangler dry-run.
+- The Workers runtime suite passed all 22 tests. The existing admin suite
+  passed all 10 tests. The live local Worker returned HTTP 200 for both health
+  endpoints and the version endpoint, and HTTP 404 with `NOT_FOUND` for an
+  unknown route. The test server was stopped after verification.
+- The owner confirmed revocation of the exposed GitHub OAuth client secret.
+  Local comparison confirmed that the extra line in the root environment
+  example contained the same revoked credential. The duplicate was removed
+  and the named secret field is empty. A prior local Git snapshot still
+  contains the revoked value. The working tree, staged snapshots, and branch
+  history passed the credential scan.
+- At the local commit gate, `npm run check`, `npm run test`, and
+  `npm run build` passed across the applicable workspaces. The test total
+  was 32, and the API build used Wrangler dry-run.
+
 ## Open items
 
-- Review the local-only admin foundation before approving its commit and
-  starting Step 1.7. The documentation-only commit still awaits approval.
+- Proceed to Step 1.8 for shared contracts and testing infrastructure.
+  Keep the Phase 1 release gate open until Step 1.8 and a final audit pass.
 - The admin API client, server-side authentication, content workflows, and
   configuration of Cloudflare Pages remain planned.
 - Validate the free-tier hostnames, Pages-to-Worker binding, GitHub App

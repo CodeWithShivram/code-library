@@ -26,14 +26,14 @@ The Astro workspace lives in `apps/web/` and has the following structure:
 └── package.json
 ```
 
-The public site and React admin shell are buildable workspaces. The admin
-shell is for local development. Keep it off production until server-side
-authentication and authorization are in place. `apps/api/`, `packages/shared/`,
-`packages/config/`, and `content/` reserve locations for the backend, shared
-packages, and published Markdown.
+The public site, React admin shell, and local Worker API are npm workspaces.
+The admin shell is for local development. Keep it off production until server-side
+authentication and authorization are in place. `apps/api/` contains the Hono
+health and version endpoints. `packages/shared/`, `packages/config/`, and
+`content/` reserve locations for shared packages and published Markdown.
 
-Phase 1 remains open. The release baseline requires the Worker, shared
-contracts, and repository-wide lint, formatting, and Playwright checks.
+Phase 1 remains open. The release baseline still requires Step 1.8 shared
+contracts, repository-wide checks, and the final audit.
 See the [audit status](docs/IMPLEMENTATION_PLAN.md#phase-1-release-audit).
 
 ## Local development
@@ -45,7 +45,11 @@ All commands are run from the root of the project, from a terminal:
 | `npm ci` | Installs the versions in the root lockfile |
 | `npm run dev -- --background` | Starts the web dev server in background mode |
 | `npm run dev:admin` | Runs the admin shell at `http://127.0.0.1:5173` |
-| `npm run build` | Builds both workspaces into `apps/web/dist/` and `apps/admin/dist/` |
+| `npm run build` | Builds the web and admin sites and bundles the Worker with Wrangler dry-run |
+| `npm run dev:api` | Starts the Worker locally at `http://127.0.0.1:8787` |
+| `npm run check:api` | Generates local Worker types and runs strict TypeScript |
+| `npm run test:api` | Runs the API tests using the local Workers runtime |
+| `npm run build:api` | Bundles the API without deploying it |
 | `npm run build:admin` | Builds the admin shell for production-mode verification |
 | `npm run preview:web` | Previews the production web build locally |
 | `npm run preview:admin` | Previews the admin build at `http://127.0.0.1:4173` |
@@ -60,6 +64,8 @@ The admin workspace uses the system light or dark theme. Its sign-in route,
 dashboard metrics, and management routes are placeholders. The optional
 `VITE_ADMIN_API_BASE_URL` is public browser configuration. See the
 [admin deployment notes](docs/DEPLOYMENT.md#admin-build-and-spa-routing).
+
+See [API](docs/API.md) for endpoints and local configuration.
 
 ## Documentation
 

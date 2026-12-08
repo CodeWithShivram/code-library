@@ -1,0 +1,25 @@
+{
+  "name": "@code-library/api",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.23.4 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev --local",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "types": "wrangler types --strict-vars=false --env-interface WorkerBindings .wrangler/worker-configuration.d.ts",
+    "check": "npm run types && tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "hono": "5.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.10.4",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "wrangler": "4.171.1"
+  }
+}

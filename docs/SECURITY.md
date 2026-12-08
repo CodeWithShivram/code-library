@@ -1,5 +1,12 @@
 # Security
 
+Step 1.7 exposes only public health and version information. The Worker
+validates configuration, limits request bodies, allows one exact CORS origin,
+and returns generic internal errors with a request ID. Structured logs
+omit request URLs, headers, bodies, and environment values. CORS is a browser
+policy. Future private routes still require authentication and authorization.
+Plan service-level rate limiting before exposing an admin API.
+
 ## Identity, sessions, and requests
 
 - Use a dedicated GitHub App OAuth flow for login with no repository

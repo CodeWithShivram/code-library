@@ -19,9 +19,18 @@ The full public UI and search interface remain in phases 5–7.
 The React admin foundation adds a responsive shell, placeholder routes, public
 environment validation, a TanStack Query provider, and an error boundary.
 The admin workspace checks and builds alongside the public website. All ten
-admin tests and local desktop and mobile browser checks passed. The step
-awaits review before any admin commit or Step 1.7 API implementation.
+admin tests and local desktop and mobile browser checks passed. The admin
+foundation has a separate local commit.
 Authentication, content management, and deployment remain later steps.
+
+## Phase 1, Step 1.7
+
+The local Worker foundation exposes health and version endpoints. Local HTTP
+checks returned 200 for those routes and 404 for an unknown route. The
+Cloudflare Workers integration suite passed 22 tests. Step 1.7 is complete
+locally with the verified Worker foundation in its own commit. The API has
+no database or private endpoints.
+Step 1.8 owns shared contracts and release checks.
 
 ## Phase 1 release audit
 
@@ -29,11 +38,11 @@ Authentication, content management, and deployment remain later steps.
 | --- | --- |
 | Project layout, Git and Astro initialization, and toolchain | Verified. Node.js 26.13.1 and npm 11.20.0 installed both active workspaces from the root lockfile in a separate copy. |
 | Monorepo migration and public foundation | Verified in local commits `b115507` and `e548662`. Astro built at the root and with a GitHub Pages-style base path. |
-| Project documentation | Required files reviewed. The existing requirements and architecture provide the inputs for Phase 2 review. The documentation commit is pending. |
-| Admin foundation | Builds, type-checks, and passes 10 tests. Local review and the admin commit are pending. |
-| Worker foundation | Step 1.7 is pending. `apps/api` is a placeholder. |
-| Shared contracts and testing infrastructure | Step 1.8 is blocked by Step 1.7. `packages/shared` and `packages/config` are placeholders. Repository-wide lint, formatting checks, and Playwright are pending. |
-| GitHub and release | Verified `origin/main` at `3b51e3a`. Local `main` is two commits ahead. The release push awaits completion of the baseline. |
+| Project documentation | Reviewed and committed locally. The existing requirements and architecture provide the inputs for Phase 2 review. |
+| Admin foundation | Builds, type-checks, and passes 10 tests. Committed locally. |
+| Worker foundation | Step 1.7 implemented, verified, and committed locally. |
+| Shared contracts and testing infrastructure | Step 1.8 remains pending. `packages/shared` and `packages/config` are placeholders. Repository-wide lint, formatting checks, and Playwright are pending. |
+| GitHub and release | `origin/main` remains at `3b51e3a`. Local `main` is five commits ahead. The release gate remains open. |
 
 Reuse [requirements](REQUIREMENTS.md) and [architecture](ARCHITECTURE.md) for
 Phase 2 acceptance review. The proposed [content schema](CONTENT_SCHEMA.md)
@@ -47,7 +56,7 @@ validation path for topics, subtopics, problems, and language solutions.
 | Phase and objective | Implementation tasks | Depends on | Acceptance criteria | Testing | Status |
 | --- | --- | --- | --- | --- | --- |
 | 1. Project initialization | Move Astro into `apps/web`, configure npm workspaces, and establish layout | — | npm resolves the web workspace and root build produces static output | Build and whitespace check | Verified and committed locally as `b115507`. |
-| 2. Requirements and architecture | Define scope, architecture, schemas, security, tests, deployment, and decisions | 1 | Required docs agree and distinguish current state from the target | File, link, consistency, build, whitespace, and secret checks | Docs verified locally. Design and commit await review. |
+| 2. Requirements and architecture | Define scope, architecture, schemas, security, tests, deployment, and decisions | 1 | Required docs agree and distinguish current state from the target | File, link, consistency, build, whitespace, and secret checks | Foundation documentation reviewed and committed locally. Reuse it in Phase 2 review. |
 | 3. Shared packages and validation | Add strict TypeScript and Zod schemas with draft and public boundaries | 2 and approval | Shared workspace resolves, and schemas enforce the documented field rules | Typecheck, Vitest valid and invalid inputs | Not started |
 | 4. Content management and models | Implement Markdown parsing and serialization, D1 migrations and repositories, and fixture content | 3 | Markdown round-trips and storage rejects duplicate identities and invalid references | Vitest fixtures and local D1 integration | Not started |
 | 5. Public website UI | Build homepage, navigation, themes, and responsive and accessible layouts | 4 | Topics and subtopics are browsable without an account (PUB-01, PUB-04) | Playwright on desktop and mobile, keyboard checks | Not started |

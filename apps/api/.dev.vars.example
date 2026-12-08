@@ -1,0 +1,10 @@
+# Optional local overrides. Wrangler supplies defaults for every binding below.
+# Copy to the ignored .dev.vars file only when an override is needed.
+APP_ENV=development
+APP_NAME="CodeLibrary API"
+API_VERSION=v1
+ADMIN_ORIGIN=http://127.0.0.1:5173
+PUBLIC_WEBSITE_URL=http://127.0.0.1:4321
+
+# OAuth, sessions, D1, and GitHub publishing belong to later approved steps.
+# Planned credential names are listed in the root .env.example.

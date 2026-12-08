@@ -15,12 +15,16 @@
     "dev": "npm run dev --workspace=@code-library/web --",
     "dev:web": "npm run dev --workspace=@code-library/web --",
     "dev:admin": "npm run dev --workspace=@code-library/admin --",
+    "dev:api": "npm run dev --workspace=@code-library/api --",
     "build": "npm run build --workspaces --if-present",
     "build:web": "npm run build --workspace=@code-library/web",
     "build:admin": "npm run build --workspace=@code-library/admin",
+    "build:api": "npm run build --workspace=@code-library/api",
     "preview:web": "npm run preview --workspace=@code-library/web",
     "preview:admin": "npm run preview --workspace=@code-library/admin --",
     "check": "npm run check --workspaces --if-present",
-    "test": "npm run test --workspaces --if-present"
+    "check:api": "npm run check --workspace=@code-library/api",
+    "test": "npm run test --workspaces --if-present",
+    "test:api": "npm run test --workspace=@code-library/api"
   }
 }

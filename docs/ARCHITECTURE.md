@@ -2,7 +2,10 @@
 
 The static Astro foundation at `apps/web` builds a sample page and Pagefind
 index. The React workspace at `apps/admin` renders a local shell with placeholder
-routes. The following responsibilities and flows describe the target architecture.
+routes. The local Hono Worker at `apps/api` exposes health and version endpoints.
+Its Worker entry point delegates to an independently testable application.
+Environment validation and HTTP middleware run before the routes. See [API](API.md).
+The following responsibilities and flows describe the target architecture.
 
 | Location | Responsibility |
 | --- | --- |

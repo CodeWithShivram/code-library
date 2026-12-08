@@ -1,0 +1,104 @@
+import { Hono } from 'hono';
+import type { Context } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
+import { cors } from 'hono/cors';
+import { secureHeaders } from 'hono/secure-headers';
+import metadata from '../package.json';
+import { readEnvironment } from './config/environment';
+import type { ApiBindings } from './config/environment';
+
+export const MAX_BODY_BYTES = 16 * 1024;
+
+type RequestLog = {
+  event: 'http_request';
+  requestId: string;
+  method: string;
+  status: number;
+  durationMs: number;
+};
+
+type ApiContext = {
+  Bindings: ApiBindings;
+  Variables: { requestId: string; config: NonNullable<ReturnType<typeof readEnvironment>> };
+};
+
+const logMethods = new Set(['GET', 'HEAD', 'OPTIONS', 'POST', 'PUT', 'PATCH', 'DELETE']);
+
+function success(context: Context<ApiContext>, data: object) {
+  return context.json({ success: true, data, requestId: context.get('requestId') }, 200);
+}
+
+function failure(
+  context: Context<ApiContext>,
+  status: 403 | 404 | 413 | 500 | 503,
+  code: string,
+  message: string,
+) {
+  return context.json({ success: false, error: { code, message }, requestId: context.get('requestId') }, status);
+}
+
+export function createApp(writeLog: (record: RequestLog) => void = (record) => console.info(JSON.stringify(record))) {
+  const app = new Hono<ApiContext>();
+
+  app.use('*', async (context, next) => {
+    const start = performance.now();
+    const requestId = crypto.randomUUID();
+    const method = context.req.method;
+    context.set('requestId', requestId);
+    context.header('X-Request-Id', requestId);
+    context.header('Cache-Control', 'no-store');
+
+    await next();
+
+    writeLog({
+      event: 'http_request',
+      requestId,
+      method: logMethods.has(method) ? method : 'OTHER',
+      status: context.res.status,
+      durationMs: Math.max(0, Math.round(performance.now() - start)),
+    });
+  });
+
+  app.use('*', secureHeaders({
+    contentSecurityPolicy: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] },
+    referrerPolicy: 'no-referrer',
+    xFrameOptions: 'DENY',
+  }));
+
+  app.use('*', async (context, next) => {
+    const config = readEnvironment(context.env);
+    if (!config) return failure(context, 503, 'CONFIGURATION_ERROR', 'The API is unavailable.');
+
+    context.set('config', config);
+    const origin = context.req.header('Origin');
+    if (origin && origin !== config.adminOrigin) {
+      context.header('Vary', 'Origin', { append: true });
+      return failure(context, 403, 'ORIGIN_FORBIDDEN', 'The request origin is not allowed.');
+    }
+
+    return cors({
+      origin: (requestOrigin) => requestOrigin === config.adminOrigin ? config.adminOrigin : undefined,
+      allowMethods: ['GET', 'HEAD', 'OPTIONS'],
+      allowHeaders: ['Content-Type'],
+      exposeHeaders: ['X-Request-Id'],
+      credentials: false,
+    })(context, next);
+  });
+
+  app.use('*', bodyLimit({
+    maxSize: MAX_BODY_BYTES,
+    onError: (context) => failure(context, 413, 'PAYLOAD_TOO_LARGE', 'The request body exceeds the allowed size.'),
+  }));
+
+  const health = (context: Context<ApiContext>) => success(context, { status: 'ok' });
+  app.get('/health', health);
+  app.get('/api/v1/health', health);
+  app.get('/api/v1/version', (context) => {
+    const { applicationName, apiVersion } = context.get('config');
+    return success(context, { name: applicationName, version: metadata.version, apiVersion });
+  });
+
+  app.notFound((context) => failure(context, 404, 'NOT_FOUND', 'The requested endpoint does not exist.'));
+  app.onError((_error, context) => failure(context, 500, 'INTERNAL_ERROR', 'The request could not be completed.'));
+  return app;
+}

@@ -11,6 +11,11 @@ Run `npm run check --workspace=@code-library/admin` and
 Vitest and React Testing Library exercise route changes, focus, placeholder
 state, the error boundary, and the public environment configuration in jsdom.
 
+Use `npm run check:api`, `npm run test:api`, and `npm run build:api` to
+verify the local Worker. The suite exercises the configured Worker entry
+point and isolated Hono fixtures using the official Cloudflare Vitest plugin.
+It requires no credentials, D1 database, or live service.
+
 At the Phase 1 audit, `npm run check` passed for both active workspaces and
 `npm run test` ran 10 admin tests. No Worker or shared suites ran.
 `npm run lint`, `npm run format:check`, and `npm run test:e2e` are pending

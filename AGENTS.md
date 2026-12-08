@@ -27,6 +27,9 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 From the monorepo root, start with `npm run dev -- --background` and run management
 commands as `npm run astro -w @code-library/web -- dev status` (or `stop` or `logs`).
 
+Use `npm run dev:api` for the local Worker and `npm run build:api` for a
+non-deploying bundle check. Keep credentials out of environment examples.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build

@@ -46,6 +46,12 @@ node_modules/
 
 # Cloudflare local state
 .wrangler/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
 
 # Testing artifacts
 coverage/
