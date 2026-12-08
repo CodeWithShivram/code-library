@@ -14,9 +14,12 @@
   "scripts": {
     "dev": "npm run dev --workspace=@code-library/web --",
     "dev:web": "npm run dev --workspace=@code-library/web --",
+    "dev:admin": "npm run dev --workspace=@code-library/admin --",
     "build": "npm run build --workspaces --if-present",
     "build:web": "npm run build --workspace=@code-library/web",
+    "build:admin": "npm run build --workspace=@code-library/admin",
     "preview:web": "npm run preview --workspace=@code-library/web",
+    "preview:admin": "npm run preview --workspace=@code-library/admin --",
     "check": "npm run check --workspaces --if-present",
     "test": "npm run test --workspaces --if-present"
   }
