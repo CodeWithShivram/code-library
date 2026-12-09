@@ -9,8 +9,8 @@ the scope and the [handoff](HANDOFF.md) records verification.
 | 2. Content storage and sample problems | Markdown catalog, shared-schema validation, sample problems, and a basic homepage list | Implemented locally with 2 topics, 8 subtopics, 12 problems, and 36 solutions. |
 | 3. Public website | Topic and subtopic navigation, problem pages, and readable code examples | Implemented locally |
 | 4. Search and filters | Pagefind search and topic, subtopic, difficulty, and tag filters | Planned |
-| 5. Admin authentication and content management | GitHub sign-in for one account, private drafts, and simple editing forms | Planned |
-| 6. Bulk upload and publishing | Bounded Markdown uploads, validation with exact conflict checks, and publishing approved content to GitHub | Planned |
+| 5. Admin authentication and content management | GitHub sign-in for one account, server-side sessions, and simple Markdown editing forms | Local admin implemented. GitHub sign-in verified. |
+| 6. Bulk upload and publishing | Bounded Markdown uploads, validation with exact conflict checks, and publishing approved content to GitHub | Local preview and saving implemented. Publisher App read access verified. Live writes are disabled pending approval. |
 | 7. Testing and free deployment | Cover critical flows, verify Linux CI, and release the approved apps within free-tier limits | Planned |
 
 ## Phase 1 release audit

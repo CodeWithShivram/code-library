@@ -1,51 +1,40 @@
 import { PageHeading } from '../components/ui/PageHeading';
-
-const metrics = [
-  'Total topics',
-  'Total subtopics',
-  'Total problems',
-  'Draft problems',
-  'Published problems',
-];
+import { errorMessage, useCatalog } from '../lib/admin-api';
 
 export default function Dashboard() {
+  const catalog = useCatalog();
+  const records = catalog.data?.records;
+  const problems = records?.filter((record) => record.kind === 'problem');
+  const counts = records &&
+    problems && [
+      ['Topics', records.filter(({ kind }) => kind === 'topic').length],
+      ['Subtopics', records.filter(({ kind }) => kind === 'subtopic').length],
+      ['Problems', problems.length],
+      ['Solutions', problems.reduce((sum, problem) => sum + problem.data.solutions.length, 0)],
+    ];
   return (
     <>
       <PageHeading
         title="Dashboard"
-        description="Content statistics are unavailable until the admin API is connected."
+        description={
+          catalog.data?.source === 'github' ? 'GitHub Markdown catalog' : 'Local Markdown catalog'
+        }
       />
-      <dl className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5" aria-label="Content statistics">
-        {metrics.map((metric) => (
-          <div key={metric} className="rounded-xl border border-line bg-panel p-4">
-            <dt className="text-sm font-medium text-muted">{metric}</dt>
-            <dd className="mt-3 text-2xl font-semibold">
-              <span aria-hidden="true">—</span>
-              <span className="sr-only">Unavailable</span>
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <div className="mt-5 grid gap-4 lg:grid-cols-2">
-        <section
-          aria-labelledby="activity-title"
-          className="rounded-xl border border-line bg-panel p-5"
-        >
-          <h2 id="activity-title" className="font-semibold">
-            Recent activity
-          </h2>
-          <p className="mt-2 text-sm text-muted">Activity history is unavailable.</p>
-        </section>
-        <section
-          aria-labelledby="deployment-title"
-          className="rounded-xl border border-line bg-panel p-5"
-        >
-          <h2 id="deployment-title" className="font-semibold">
-            Deployment status
-          </h2>
-          <p className="mt-2 text-sm text-muted">Deployment tracking is unavailable.</p>
-        </section>
-      </div>
+      {catalog.isPending && <p role="status">Loading catalog…</p>}
+      {catalog.isError && <p role="alert">{errorMessage(catalog.error)}</p>}
+      {catalog.data?.source === 'github' && !catalog.data.writable && (
+        <p role="status">GitHub publishing is disabled. You can browse the catalog.</p>
+      )}
+      {counts && (
+        <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {counts.map(([label, count]) => (
+            <div key={label} className="card">
+              <dt className="text-sm text-muted">{label}</dt>
+              <dd className="mt-1 text-2xl font-semibold">{count}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </>
   );
 }

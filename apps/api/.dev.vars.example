@@ -6,5 +6,12 @@ API_VERSION=v1
 ADMIN_ORIGIN=http://127.0.0.1:5173
 PUBLIC_WEBSITE_URL=http://127.0.0.1:4321
 
-# OAuth, sessions, D1, and GitHub publishing belong to later approved steps.
-# Planned credential names are listed in the root .env.example.
+AUTHORIZED_GITHUB_ACCOUNT_ID=
+GITHUB_OAUTH_CLIENT_ID=
+GITHUB_OAUTH_CLIENT_SECRET=
+CONTENT_SOURCE=local
+LOCAL_CONTENT_TOKEN=
+GITHUB_APP_ID=
+GITHUB_INSTALLATION_ID=
+GITHUB_APP_PRIVATE_KEY=
+GITHUB_PUBLISH_ENABLED=false

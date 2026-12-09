@@ -21,6 +21,7 @@ export default defineConfig({
     {
       command: 'npm run preview:admin -- --host 127.0.0.1 --port 14173',
       url: 'http://127.0.0.1:14173',
+      env: { CODELIBRARY_ADMIN_PREVIEW_API_PORT: '18787' },
       timeout: 60_000,
       reuseExistingServer: false,
     },

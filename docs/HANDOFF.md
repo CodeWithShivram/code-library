@@ -203,3 +203,42 @@ All are pinned in the web workspace, with one root lockfile.
   suite passed at both the root and `/code-library/`. All 25 canonical URLs
   and sitemap entries used the configured repository base, and the
   production builds generated a Pagefind index.
+
+## Simple admin panel
+
+Local URLs are `http://127.0.0.1:5173/login` for admin, `http://127.0.0.1:8787/health`
+for the Worker, and `http://localhost:4321/` for the public site. Use the
+same host and port in the OAuth app homepage and register
+`http://127.0.0.1:5173/api/auth/github/callback` as the OAuth callback.
+
+In the ignored `apps/api/.dev.vars`, set `GITHUB_OAUTH_CLIENT_ID`,
+`GITHUB_OAUTH_CLIENT_SECRET` and `AUTHORIZED_GITHUB_ACCOUNT_ID` (your numeric
+ID). The example lists the variable names. Keep `CONTENT_SOURCE=local`
+for development. A local catalog token was generated without displaying it.
+On a new machine generate 32 random bytes as 64 hex characters and store them
+in `LOCAL_CONTENT_TOKEN` in the same ignored file.
+
+Run `npm run migrate:admin:local` once, then run `npm run dev:catalog`,
+`npm run dev:api`, and `npm run dev:admin` in separate terminals. The
+catalog service seeds `.cache/admin-content` from the tracked Markdown and
+saves edits to that ignored copy. D1 contains only OAuth state and sessions.
+After editing `.dev.vars`, restart the Worker to load the new settings.
+Local sign-in starts on the configured admin origin so the state cookie
+and OAuth callback use the same host. Sign in and try a local
+edit or an upload preview. Logout revokes the session.
+
+Local checks passed for the builds, signed-out redirect, and catalog API.
+A disposable session verified the template, duplicate preview, CSRF, local
+save and delete, stale-revision protection, and logout. Real OAuth and
+Publisher App connectivity were verified locally using ignored credentials.
+The admin uses the local catalog and GitHub publishing is disabled.
+
+GitHub mode targets `CodeWithShivram/code-library` on `main`. For an approved
+read-only connection, use `CONTENT_SOURCE=github` and set `GITHUB_APP_ID`,
+`GITHUB_INSTALLATION_ID`, and `GITHUB_APP_PRIVATE_KEY` in the Worker secrets.
+The key accepts PKCS#1 or PKCS#8 PEM. In `.dev.vars`, use a quoted value with
+literal `\n` escapes between PEM lines. Install the Publisher App only on
+the target repository with Contents access. Keep `GITHUB_PUBLISH_ENABLED=false`
+until writes receive explicit approval. Publishing then needs Contents write,
+an on-screen confirmation, and a matching branch head. A hosted Worker also
+needs a real session D1 binding and same-origin HTTPS proxy.

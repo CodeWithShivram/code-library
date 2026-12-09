@@ -14,7 +14,9 @@ import { cors } from 'hono/cors';
 import { secureHeaders } from 'hono/secure-headers';
 import metadata from '../package.json';
 import { readEnvironment } from './config/environment';
-import type { ApiBindings } from './config/environment';
+import { auth } from './admin/auth';
+import { adminCatalog } from './admin/catalog';
+import type { AdminBindings } from './admin/types';
 
 export const MAX_BODY_BYTES = 16 * 1024;
 
@@ -27,7 +29,7 @@ type RequestLog = {
 };
 
 type ApiContext = {
-  Bindings: ApiBindings;
+  Bindings: AdminBindings;
   Variables: { requestId: RequestId; config: NonNullable<ReturnType<typeof readEnvironment>> };
 };
 
@@ -110,14 +112,17 @@ export function createApp(
     })(context, next);
   });
 
-  app.use(
-    '*',
-    bodyLimit({
-      maxSize: MAX_BODY_BYTES,
-      onError: (context) =>
-        failure(context, 413, 'PAYLOAD_TOO_LARGE', 'The request body exceeds the allowed size.'),
-    }),
+  const regularBody = bodyLimit({
+    maxSize: MAX_BODY_BYTES,
+    onError: (context) =>
+      failure(context, 413, 'PAYLOAD_TOO_LARGE', 'The request body exceeds the allowed size.'),
+  });
+  app.use('*', (context, next) =>
+    context.req.path.startsWith('/api/admin/') ? next() : regularBody(context, next),
   );
+
+  app.route('/api/auth', auth);
+  app.route('/api/admin', adminCatalog);
 
   const health = (context: Context<ApiContext>) =>
     success(context, { status: 'ok' } satisfies HealthData);

@@ -6,8 +6,8 @@ CodeLibrary runs as an npm workspaces monorepo with one root lockfile.
 | --- | --- |
 | `apps/web` | Static Astro site with Tailwind CSS, a catalog homepage, a problem directory, topic and subtopic pages, highlighted solutions, and a build-time Pagefind index. |
 | `apps/web/src/lib/catalog.server.ts` | Node-only Markdown loader used by Astro, the catalog commands, and tests. Validates file paths, metadata, unique keys, and references. |
-| `apps/admin` | React and Vite admin shell. GitHub sign-in and simple editing forms are planned. |
-| `apps/api` | Hono Worker with local health and version routes. Protected admin endpoints and draft persistence are planned. |
+| `apps/admin` | React and Vite admin with a GitHub sign-in, simple edit forms, and Markdown upload preview. |
+| `apps/api` | Hono Worker with public health routes, private catalog routes, and D1-backed OAuth state and sessions. |
 | `packages/shared` | Browser-compatible Zod contracts, inferred types, and constants shared by the apps. |
 | `packages/config` | Shared TypeScript, ESLint, and Prettier configuration. |
 | `content/` | Public Markdown topics, subtopics, problems, and their solution text. |
@@ -25,7 +25,8 @@ catalog source string directly, including its indentation and final newline.
 The only persisted browser settings are the public reader's theme and
 preferred solution language.
 
-Later phases will keep drafts in private storage, allow the authorized admin
-to publish validated Markdown to GitHub, and use free-tier hosting for the
-static site and admin services. See the [deployment plan](DEPLOYMENT.md) and
-the [security requirements](SECURITY.md).
+The admin saves Markdown to an isolated local catalog during development.
+GitHub mode uses the dedicated Publisher App and a matching branch head
+for confirmed writes. The public site and admin services are planned for
+free-tier hosting. See the [deployment plan](DEPLOYMENT.md) and the
+[security requirements](SECURITY.md).

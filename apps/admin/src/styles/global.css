@@ -6,17 +6,22 @@
 }
 
 @theme {
-  --color-canvas: light-dark(#f4f6f9, #111820);
-  --color-panel: light-dark(#fff, #19232e);
-  --color-line: light-dark(#d9e0e8, #384653);
-  --color-ink: light-dark(#182637, #edf1f7);
-  --color-muted: light-dark(#4e6072, #acbdcc);
-  --color-accent: light-dark(#075985, #7dd3fc);
-  --color-on-accent: light-dark(#fff, #102939);
-  --color-selected: light-dark(#e7f3fb, #233849);
+  --color-canvas: light-dark(#f6f8fb, #0d1117);
+  --color-panel: light-dark(#fff, #141b24);
+  --color-line: light-dark(#d9e0e9, #303c4b);
+  --color-ink: light-dark(#172131, #edf2f9);
+  --color-muted: light-dark(#4c5d72, #aab9cb);
+  --color-accent: light-dark(#0759c7, #79b8ff);
+  --color-selected: light-dark(#eef2f7, #1c2633);
 }
 
 @layer base {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
   body {
     min-width: 0;
     background: var(--color-canvas);
@@ -26,5 +31,32 @@
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply min-w-0 rounded-lg border border-line bg-panel p-4;
+  }
+  .control,
+  .primary {
+    @apply inline-flex w-fit cursor-pointer items-center rounded-md border border-line px-3 py-2 text-sm font-semibold hover:bg-selected disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .primary {
+    @apply border-transparent bg-[#0963db] text-white hover:bg-[#0759c7];
+  }
+  label {
+    @apply grid min-w-0 gap-1.5 text-sm font-medium;
+  }
+  input,
+  select,
+  textarea {
+    @apply w-full min-w-0 rounded-md border border-line bg-canvas px-3 py-2 font-normal text-ink;
+  }
+  textarea {
+    @apply resize-y;
+  }
+  .preview-text {
+    @apply mt-2 max-w-full overflow-x-auto rounded-md bg-canvas p-3 text-sm;
   }
 }

@@ -16,6 +16,8 @@
     "dev:web": "npm run dev --workspace=@code-library/web --",
     "dev:admin": "npm run dev --workspace=@code-library/admin --",
     "dev:api": "npm run dev --workspace=@code-library/api --",
+    "dev:catalog": "npm run dev:catalog --workspace=@code-library/api",
+    "migrate:admin:local": "npm run migrate:admin:local --workspace=@code-library/api",
     "build": "npm run build:shared && npm run build --workspace=@code-library/web --workspace=@code-library/admin --workspace=@code-library/api",
     "build:shared": "npm run build --workspace=@code-library/shared",
     "build:web": "npm run build --workspace=@code-library/web",

@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "wrangler dev --local",
+    "dev:catalog": "node scripts/local-catalog.ts",
+    "migrate:admin:local": "wrangler d1 migrations apply ADMIN_DB --local",
     "build": "wrangler deploy --dry-run --outdir dist",
     "types": "wrangler types --strict-vars=false --env-interface WorkerBindings .wrangler/worker-configuration.d.ts",
     "check": "npm run types && tsc --noEmit",

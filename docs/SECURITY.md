@@ -17,7 +17,7 @@ and traces out of Git.
 
 ## Identity, sessions, and requests
 
-- Use a dedicated GitHub App OAuth flow for login with no repository
+- Use a dedicated GitHub OAuth App for login with no repository
   installation or write permissions. Validate a single-use, short-lived
   state and use S256 PKCE. Register one exact HTTPS callback per environment
   and allow only known post-login destinations.

@@ -8,38 +8,13 @@ import { expect, test } from '@playwright/test';
 const admin = 'http://127.0.0.1:14173';
 const api = 'http://127.0.0.1:18787';
 
-test.describe('admin browser', () => {
-  test('renders truthful dashboard data and navigates to topics', async ({ page }) => {
-    await page.goto(admin);
-    await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();
-    await expect(page.getByText(/statistics are unavailable/i)).toBeVisible();
-    const navigation = page.getByRole('navigation', { name: 'Admin navigation' });
-    await expect(navigation).toBeVisible();
-    await navigation.getByRole('link', { name: 'Topics', exact: true }).click();
-    await expect(page.getByRole('heading', { name: 'Topics', exact: true })).toBeVisible();
-  });
-
-  test('handles direct login and unknown routes', async ({ page }) => {
-    await page.goto(admin + '/login');
-    await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
-    await expect(page.getByText(/GitHub sign-in is unavailable/)).toBeVisible();
-    await expect(page.getByRole('textbox')).toHaveCount(0);
-    await page.goto(admin + '/missing-route');
-    await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
-  });
-
-  test('opens mobile navigation and closes it after selecting a route', async ({ page }) => {
-    await page.setViewportSize({ width: 360, height: 760 });
-    await page.goto(admin);
-    const toggle = page.getByRole('button', { name: 'Open navigation' });
-    const navigation = page.getByRole('navigation', { name: 'Admin navigation' });
-    await expect(navigation).toBeHidden();
-    await toggle.click();
-    await expect(navigation).toBeVisible();
-    await navigation.getByRole('link', { name: 'Settings' }).click();
-    await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
-    await expect(navigation).toBeHidden();
-  });
+test('protects the admin browser route and same-origin catalog API', async ({ page, request }) => {
+  await page.setViewportSize({ width: 360, height: 760 });
+  await page.goto(admin + '/problems');
+  await expect(page).toHaveURL(admin + '/login');
+  await expect(page.getByRole('heading', { name: 'CodeLibrary Admin' })).toBeVisible();
+  await expect(page.getByRole('textbox')).toHaveCount(0);
+  expect((await request.get(admin + '/api/admin/catalog')).status()).toBe(401);
 });
 
 for (const path of ['/health', '/api/v1/health']) {
