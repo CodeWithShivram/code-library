@@ -1,5 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
+const websiteBase = (process.env.CODELIBRARY_BASE_PATH?.trim() || '/').replace(/\/$/, '');
+
 export default defineConfig({
   testDir: './tests/e2e',
   workers: 2,
@@ -12,7 +14,7 @@ export default defineConfig({
   webServer: [
     {
       command: 'npm run preview:web -- --host 127.0.0.1 --port 14321',
-      url: 'http://127.0.0.1:14321',
+      url: `http://127.0.0.1:14321${websiteBase}/`,
       timeout: 60_000,
       reuseExistingServer: false,
     },

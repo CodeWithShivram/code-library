@@ -1,0 +1,109 @@
+---
+import { LANGUAGE_LABELS } from '@code-library/shared/constants';
+import type { Solution } from '@code-library/shared/content';
+import CodeBlock from './CodeBlock.astro';
+import Markdown from './Markdown.astro';
+
+interface Props {
+  solutions: readonly Solution[];
+}
+
+const { solutions } = Astro.props;
+---
+
+<div class="solution-selector" data-solution-selector>
+  <div class="language-tabs" role="tablist" aria-label="Solution languages" hidden>
+    {solutions.map((solution) => (
+      <button
+        type="button"
+        role="tab"
+        id={`language-${solution.language}`}
+        aria-controls={`solution-${solution.language}`}
+        data-language={solution.language}
+      >
+        {LANGUAGE_LABELS[solution.language]}
+      </button>
+    ))}
+  </div>
+  {solutions.map((solution) => (
+    <section id={`solution-${solution.language}`} class="solution-panel" data-solution>
+      <CodeBlock source={solution.sourceCode} language={solution.language} />
+      {solution.explanation && (
+        <div class="mt-5">
+          <h3 class="mb-2 font-semibold">Explanation</h3>
+          <Markdown source={solution.explanation} />
+        </div>
+      )}
+      <dl class="complexity-grid mt-5 grid gap-3 sm:grid-cols-2">
+        <div class="panel p-4">
+          <dt class="text-sm text-muted">Time complexity</dt>
+          <dd>
+            <code>{solution.timeComplexity}</code>
+          </dd>
+        </div>
+        <div class="panel p-4">
+          <dt class="text-sm text-muted">Space complexity</dt>
+          <dd>
+            <code>{solution.spaceComplexity}</code>
+          </dd>
+        </div>
+      </dl>
+    </section>
+  ))}
+</div>
+
+<script>
+  const preferenceKey = 'codelibrary-language';
+  document.querySelectorAll('[data-solution-selector]').forEach((selector) => {
+    const tablist = selector.querySelector<HTMLElement>('[role="tablist"]');
+    const tabs = [...selector.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...selector.querySelectorAll<HTMLElement>('[data-solution]')];
+    if (!tablist || !tabs.length) return;
+
+    function select(tab: HTMLButtonElement) {
+      for (const candidate of tabs) {
+        const selected = candidate === tab;
+        candidate.setAttribute('aria-selected', String(selected));
+        candidate.tabIndex = selected ? 0 : -1;
+      }
+      for (const panel of panels) panel.hidden = panel.id !== tab.getAttribute('aria-controls');
+    }
+
+    function choose(tab: HTMLButtonElement) {
+      select(tab);
+      try {
+        localStorage.setItem(preferenceKey, tab.dataset.language ?? '');
+      } catch {
+        // Tabs still work when storage is unavailable.
+      }
+    }
+
+    let preferred: string | null = null;
+    try {
+      preferred = localStorage.getItem(preferenceKey);
+    } catch {
+      // Start with the first available solution.
+    }
+    for (const [index, tab] of tabs.entries()) {
+      const panel = panels.find((candidate) => candidate.id === tab.getAttribute('aria-controls'));
+      panel?.setAttribute('role', 'tabpanel');
+      panel?.setAttribute('aria-labelledby', tab.id);
+      tab.addEventListener('click', () => choose(tab));
+      tab.addEventListener('keydown', (event) => {
+        let target: number;
+        switch (event.key) {
+          case 'ArrowLeft': target = (index + tabs.length - 1) % tabs.length; break;
+          case 'ArrowRight': target = (index + 1) % tabs.length; break;
+          case 'Home': target = 0; break;
+          case 'End': target = tabs.length - 1; break;
+          default: return;
+        }
+        event.preventDefault();
+        choose(tabs[target]);
+        tabs[target].focus();
+      });
+    }
+    select(tabs.find((tab) => tab.dataset.language === preferred) ?? tabs[0]);
+    tablist.hidden = false;
+  });
+</script>

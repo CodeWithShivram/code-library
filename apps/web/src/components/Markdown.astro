@@ -1,0 +1,14 @@
+---
+import { renderMarkdown } from '../lib/markdown.server';
+
+interface Props {
+  source: string;
+}
+
+const { source } = Astro.props;
+const html = await renderMarkdown(source);
+---
+
+<div class="markdown">
+  <Fragment set:html={html} />
+</div>

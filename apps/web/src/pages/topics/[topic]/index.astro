@@ -1,0 +1,53 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ProblemList from '../../../components/ProblemList.astro';
+import TopicCard from '../../../components/TopicCard.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { sitePath, subtopicPath } from '../../../lib/paths';
+import { getSiteCatalog } from '../../../lib/site-catalog.server';
+
+export async function getStaticPaths() {
+  const { topics, problems } = await getSiteCatalog();
+  return topics.map((topic) => ({
+    params: { topic: topic.slug },
+    props: { topic, problems: problems.filter((problem) => problem.topic.id === topic.id) },
+  }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { topic, problems } = Astro.props;
+---
+
+<Layout title={`${topic.name} · CodeLibrary`} description={topic.description}>
+  <Breadcrumbs
+    items={[
+      { label: 'Home', href: sitePath() },
+      { label: 'Topics', href: sitePath('topics') },
+      { label: topic.name },
+    ]}
+  />
+  <article data-pagefind-body>
+    <header class="page-heading">
+      <h1>{topic.name}</h1>
+      <p>{topic.description}</p>
+    </header>
+    <section class="section-block" aria-labelledby="subtopics">
+      <h2 id="subtopics">Subtopics</h2>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {topic.subtopics.map((subtopic) => (
+          <TopicCard
+            name={subtopic.name}
+            href={subtopicPath(topic.slug, subtopic.slug)}
+            description={subtopic.description}
+            problemCount={problems.filter((problem) => problem.subtopic.id === subtopic.id).length}
+          />
+        ))}
+      </div>
+    </section>
+    <section class="section-block" aria-labelledby="topic-problems">
+      <h2 id="topic-problems">Problems</h2>
+      <ProblemList problems={problems} />
+    </section>
+  </article>
+</Layout>

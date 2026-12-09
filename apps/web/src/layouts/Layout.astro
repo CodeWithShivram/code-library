@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
@@ -34,12 +36,10 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     <a class="skip-link" href="#main-content" data-pagefind-ignore>
       Skip to content
     </a>
-    <main
-      id="main-content"
-      tabindex="-1"
-      class="mx-auto w-full max-w-3xl px-5 py-14 sm:px-8 sm:py-20"
-    >
+    <Header />
+    <main id="main-content" tabindex="-1" class="shell page-main">
       <slot />
     </main>
+    <Footer />
   </body>
 </html>

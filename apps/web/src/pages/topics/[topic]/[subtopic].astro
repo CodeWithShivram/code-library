@@ -1,0 +1,43 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import ProblemList from '../../../components/ProblemList.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { sitePath, topicPath } from '../../../lib/paths';
+import { getSiteCatalog } from '../../../lib/site-catalog.server';
+
+export async function getStaticPaths() {
+  const { topics, problems } = await getSiteCatalog();
+  return topics.flatMap((topic) =>
+    topic.subtopics.map((subtopic) => ({
+      params: { topic: topic.slug, subtopic: subtopic.slug },
+      props: {
+        topic,
+        subtopic,
+        problems: problems.filter((problem) => problem.subtopic.id === subtopic.id),
+      },
+    })),
+  );
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { topic, subtopic, problems } = Astro.props;
+---
+
+<Layout title={`${subtopic.name} · CodeLibrary`} description={subtopic.description}>
+  <Breadcrumbs
+    items={[
+      { label: 'Home', href: sitePath() },
+      { label: 'Topics', href: sitePath('topics') },
+      { label: topic.name, href: topicPath(topic.slug) },
+      { label: subtopic.name },
+    ]}
+  />
+  <article data-pagefind-body>
+    <header class="page-heading">
+      <h1>{subtopic.name}</h1>
+      <p>{subtopic.description}</p>
+    </header>
+    <ProblemList problems={problems} />
+  </article>
+</Layout>

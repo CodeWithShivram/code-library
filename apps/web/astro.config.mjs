@@ -1,9 +1,8 @@
 // @ts-check
-import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
-import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
+import { markdownConfig } from './src/lib/markdown-config.mjs';
 
 const siteValue = process.env.CODELIBRARY_SITE_URL?.trim();
 const site = siteValue ? new URL(siteValue) : undefined;
@@ -22,18 +21,6 @@ if (
   throw new Error('CODELIBRARY_BASE_PATH must be / or a path such as /repository/.');
 }
 
-// Astro runs Shiki before user rehype plugins. Keep its generated color styles only.
-const shikiColors =
-  /^(?:(?:color|background-color|--shiki-dark(?:-bg)?):#[\da-f]{3,8}(?:;|$))+(?: overflow-x: auto;)?$/i;
-const markdownSchema = {
-  ...defaultSchema,
-  attributes: {
-    ...defaultSchema.attributes,
-    pre: [['style', shikiColors]],
-    span: [['style', shikiColors]],
-  },
-};
-
 export default defineConfig({
   output: 'static',
   site: site?.origin,
@@ -42,14 +29,5 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  markdown: {
-    processor: unified({
-      remarkRehype: { allowDangerousHtml: false },
-      rehypePlugins: [[rehypeSanitize, markdownSchema]],
-    }),
-    syntaxHighlight: 'shiki',
-    shikiConfig: {
-      themes: { light: 'github-light', dark: 'github-dark' },
-    },
-  },
+  markdown: markdownConfig,
 });

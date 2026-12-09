@@ -15,7 +15,7 @@ documentation and embedded code examples outside the automated formatting scope.
 | Catalog | `npm run test --workspace=@code-library/web` | Markdown load and lookup, literal code blocks, invalid metadata, uniqueness, references, and sample coverage |
 | API | `npm run test:api` | Worker entry point and isolated Hono fixtures in the official Cloudflare Vitest runtime |
 | Admin | `npm run test --workspace=@code-library/admin` | Routes, focus, placeholder state, error boundary, and public environment configuration in jsdom |
-| Smoke | `npm run test:e2e` | Public catalog list and counts, mobile layout, admin navigation and placeholders, and live HTTP response schemas |
+| Smoke | `npm run test:e2e` | Public routes and breadcrumbs, mobile navigation and code scrolling, theme and language preferences, exact clipboard output, admin navigation and placeholders, and live HTTP response schemas |
 
 Install Playwright Chromium with `npm exec -- playwright install chromium`.
 The smoke command builds first, then Playwright manages local web and admin
@@ -24,6 +24,11 @@ bind to loopback. The Worker uses separate ignored test state. Playwright
 collects failure screenshots and traces and writes an HTML report. Open it
 with `npm exec -- playwright show-report`. These tests require no OAuth
 credentials, D1 database, or live service.
+
+The smoke command honors the GitHub Pages base-path settings for web
+preview. Set `CODELIBRARY_BASE_PATH` and `CODELIBRARY_SITE_URL` in the shell
+before running it to verify repository-prefixed links and canonical URLs.
+See the [deployment settings](DEPLOYMENT.md).
 
 ## Planned coverage
 

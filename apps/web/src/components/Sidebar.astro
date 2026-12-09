@@ -1,0 +1,22 @@
+---
+import type { TopicGroup } from '../lib/site-catalog.server';
+import SidebarLinks from './SidebarLinks.astro';
+
+interface Props {
+  topics: readonly TopicGroup[];
+  activeSubtopicId?: string;
+}
+
+const { topics, activeSubtopicId } = Astro.props;
+---
+
+<aside class="min-w-0" data-pagefind-ignore>
+  <details class="sidebar-mobile panel">
+    <summary>Browse topics</summary>
+    <SidebarLinks topics={topics} activeSubtopicId={activeSubtopicId} />
+  </details>
+  <div class="sidebar-desktop panel">
+    <p class="sidebar-heading">Browse topics</p>
+    <SidebarLinks topics={topics} activeSubtopicId={activeSubtopicId} />
+  </div>
+</aside>

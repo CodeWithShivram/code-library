@@ -1,0 +1,36 @@
+---
+import { subtopicPath, topicPath } from '../lib/paths';
+import type { TopicGroup } from '../lib/site-catalog.server';
+
+interface Props {
+  topics: readonly TopicGroup[];
+  activeSubtopicId?: string;
+}
+
+const { topics, activeSubtopicId } = Astro.props;
+---
+
+<nav aria-label="Topic navigation" class="sidebar-links">
+  {topics.map((topic) => (
+    <div>
+      <a class="sidebar-topic" href={topicPath(topic.slug)}>
+        {topic.name}
+      </a>
+      <ul>
+        {topic.subtopics.map((subtopic) => (
+          <li>
+            <a
+              href={subtopicPath(topic.slug, subtopic.slug)}
+              class:list={[
+                'sidebar-subtopic',
+                { 'sidebar-active': subtopic.id === activeSubtopicId },
+              ]}
+            >
+              {subtopic.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</nav>

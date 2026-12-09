@@ -1,0 +1,35 @@
+---
+import { APPLICATION_NAME } from '@code-library/shared/constants';
+import { sitePath } from '../lib/paths';
+import ThemeToggle from './ThemeToggle.astro';
+
+const links = [
+  { label: 'Home', href: sitePath() },
+  { label: 'Problems', href: sitePath('problems') },
+  { label: 'Topics', href: sitePath('topics') },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="site-header" data-pagefind-ignore>
+  <div class="shell header-inner">
+    <a class="brand" href={sitePath()}>
+      <span class="brand-mark" aria-hidden="true">
+        &#60;/&#62;
+      </span>
+      {APPLICATION_NAME}
+    </a>
+    <nav aria-label="Main navigation" class="header-nav">
+      {links.map(({ label, href }, index) => (
+        <a
+          href={href}
+          aria-current={path === href ? 'page' : undefined}
+          class:list={[{ 'nav-active': path === href || (index > 0 && path.startsWith(href)) }]}
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+    <ThemeToggle />
+  </div>
+</header>

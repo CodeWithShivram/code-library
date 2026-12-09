@@ -1,43 +1,97 @@
 ---
-import { APPLICATION_NAME } from '@code-library/shared/constants';
-import { shortDescriptionSchema } from '@code-library/shared/primitives';
-import { root } from 'astro:config/server';
+import { APPLICATION_NAME, LANGUAGE_LABELS } from '@code-library/shared/constants';
+import DifficultyIndicator from '../components/DifficultyIndicator.astro';
+import TopicCard from '../components/TopicCard.astro';
 import Layout from '../layouts/Layout.astro';
-import { getCatalogStats, loadCatalog } from '../lib/catalog.server';
+import { problemPath, sitePath, topicPath } from '../lib/paths';
+import { getSiteCatalog } from '../lib/site-catalog.server';
 
-const description = shortDescriptionSchema.parse(
-  'A free library of coding problems and solutions across programming languages.',
-);
-const catalog = await loadCatalog(new URL('../../content/', root));
-const stats = getCatalogStats(catalog);
-const summary = `${stats.topics} topics · ${stats.subtopics} subtopics · ${stats.problems} problems · ${stats.solutions} solutions`;
+const { topics, problems, languages, stats } = await getSiteCatalog();
+const preferred = ['two-sum', 'valid-parentheses', 'binary-search'];
+const problemsBySlug = new Map(problems.map((problem) => [problem.slug, problem]));
+const featured = preferred
+  .map((slug) => problemsBySlug.get(slug))
+  .filter((problem) => problem !== undefined);
+const description =
+  'Practice coding problems by topic and compare worked solutions across languages.';
 ---
 
 <Layout title={APPLICATION_NAME} description={description}>
-  <header class="mb-9">
-    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{APPLICATION_NAME}</h1>
-    <p class="mt-3 max-w-xl text-lg text-muted">{description}</p>
-  </header>
+  <div data-pagefind-body>
+    <section class="hero">
+      <div class="min-w-0">
+        <h1>
+          Learn. Code. <span>Master.</span>
+        </h1>
+        <p>{description}</p>
+        <a class="primary-action" href={sitePath('problems')}>
+          Browse Problems <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="hero-catalog panel">
+        <h2>Catalog overview</h2>
+        <dl>
+          {Object.entries(stats).map(([name, count]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{count}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
 
-  <section aria-labelledby="catalog-title" data-pagefind-body>
-    <h2 id="catalog-title" class="text-2xl font-semibold">
-      Problem catalog
-    </h2>
-    <p class="mt-2 text-muted">{summary}</p>
-    <div class="mt-6 grid gap-5 sm:grid-cols-2">
-      {catalog.getTopics().map((topic) => (
-        <section class="min-w-0 rounded-panel border border-line bg-surface p-5">
-          <h3 class="text-lg font-semibold">{topic.name}</h3>
-          <ul class="mt-3 divide-y divide-line" role="list">
-            {catalog.getProblemsByTopic(topic.id).map((problem) => (
-              <li class="flex flex-wrap items-baseline justify-between gap-x-3 py-2">
-                <span>{problem.title}</span>
-                <span class="text-sm text-muted capitalize">{problem.difficulty}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-  </section>
+    <section class="home-section" aria-labelledby="home-topics">
+      <div class="section-heading">
+        <h2 id="home-topics">Explore topics</h2>
+        <a href={sitePath('topics')}>
+          All topics <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {topics.map((topic) => (
+          <TopicCard
+            name={topic.name}
+            href={topicPath(topic.slug)}
+            description={topic.description}
+            problemCount={topic.problemCount}
+            subtopicCount={topic.subtopics.length}
+          />
+        ))}
+      </div>
+    </section>
+
+    {featured.length > 0 && (
+      <section class="home-section" aria-labelledby="home-featured">
+        <div class="section-heading">
+          <h2 id="home-featured">Featured problems</h2>
+          <a href={sitePath('problems')}>
+            All problems <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-3">
+          {featured.map((problem) => (
+            <a class="featured-card panel" href={problemPath(problem.slug)}>
+              <span class="text-sm text-muted">{problem.subtopic.name}</span>
+              <h3 class="mt-2 text-lg font-semibold">{problem.title}</h3>
+              <div class="mt-4">
+                <DifficultyIndicator difficulty={problem.difficulty} />
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="home-section" aria-labelledby="home-languages">
+      <h2 id="home-languages" class="mb-4 text-xl font-semibold">
+        Supported languages
+      </h2>
+      <ul role="list" class="flex flex-wrap gap-2.5">
+        {languages.map((language) => (
+          <li class="language-chip">{LANGUAGE_LABELS[language]}</li>
+        ))}
+      </ul>
+    </section>
+  </div>
 </Layout>

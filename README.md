@@ -6,25 +6,10 @@ infrastructure, with no ads or subscriptions.
 
 ## Project structure
 
-The Astro workspace lives in `apps/web/` and has the following structure:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   ├── pages
-│   │   └── index.astro
-│   └── styles
-│       └── global.css
-└── package.json
-```
+The Astro workspace lives in `apps/web/`. It builds the homepage, problem
+directory at `/problems/`, topic directory at `/topics/`, and the detail pages
+under those directories. Shared public components live in
+`apps/web/src/components/`.
 
 The public site, React admin shell, and local Worker API are npm workspaces.
 The admin shell is for local development. Keep it off production until server-side
@@ -35,7 +20,8 @@ ESLint, and Prettier configurations. `content/` holds the Markdown catalog
 used by the public homepage.
 
 The Phase 1 foundation passed its local audit and was pushed to GitHub.
-Phase 2 adds the catalog locally. Linux CI and hosting remain planned.
+Phases 2 and 3 add the local Markdown catalog and public site. Linux CI and
+hosting remain planned.
 See the [audit status](docs/IMPLEMENTATION_PLAN.md#phase-1-release-audit).
 
 ## Local development

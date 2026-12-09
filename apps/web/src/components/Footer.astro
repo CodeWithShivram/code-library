@@ -1,0 +1,16 @@
+---
+import { APPLICATION_NAME } from '@code-library/shared/constants';
+import { sitePath } from '../lib/paths';
+---
+
+<footer class="site-footer" data-pagefind-ignore>
+  <div class="shell footer-inner">
+    <a class="brand" href={sitePath()}>
+      {APPLICATION_NAME}
+    </a>
+    <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-6 gap-y-2">
+      <a href={sitePath('problems')}>Problems</a>
+      <a href={sitePath('topics')}>Topics</a>
+    </nav>
+  </div>
+</footer>

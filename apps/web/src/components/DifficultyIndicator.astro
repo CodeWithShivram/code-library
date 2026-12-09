@@ -1,0 +1,13 @@
+---
+import type { PublishedProblem } from '@code-library/shared/content';
+
+interface Props {
+  difficulty: PublishedProblem['difficulty'];
+}
+
+const { difficulty } = Astro.props;
+---
+
+<span class="difficulty" data-level={difficulty}>
+  {difficulty}
+</span>

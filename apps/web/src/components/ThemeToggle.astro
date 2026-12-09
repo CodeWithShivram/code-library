@@ -1,0 +1,35 @@
+<button type="button" class="theme-toggle control" data-theme-toggle hidden>
+  <span aria-hidden="true" class="theme-symbol">
+    ◐
+  </span>
+  <span data-theme-label>Theme</span>
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const label = button?.querySelector('[data-theme-label]');
+  const root = document.documentElement;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => root.dataset.theme === 'dark' || (!root.dataset.theme && system.matches);
+
+  function updateLabel() {
+    if (label) label.textContent = isDark() ? 'Dark' : 'Light';
+    button?.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+
+  if (button) {
+    button.hidden = false;
+    updateLabel();
+    system.addEventListener('change', updateLabel);
+    button.addEventListener('click', () => {
+      const theme = isDark() ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      try {
+        localStorage.setItem('codelibrary-theme', theme);
+      } catch {
+        // The theme remains active for this page.
+      }
+      updateLabel();
+    });
+  }
+</script>

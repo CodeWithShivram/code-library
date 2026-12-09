@@ -1,0 +1,45 @@
+---
+import { LANGUAGE_LABELS } from '@code-library/shared/constants';
+import { problemPath } from '../lib/paths';
+import type { CatalogProblem } from '../lib/site-catalog.server';
+import DifficultyIndicator from './DifficultyIndicator.astro';
+
+interface Props {
+  problems: readonly CatalogProblem[];
+}
+
+const { problems } = Astro.props;
+---
+
+{problems.length ? (
+  <div class="problem-list panel">
+    <div class="problem-row problem-heading" aria-hidden="true">
+      <span>#</span>
+      <span>Problem</span>
+      <span>Topic / Subtopic</span>
+      <span>Difficulty</span>
+      <span>Languages</span>
+    </div>
+    <ol role="list">
+      {problems.map((problem) => (
+        <li>
+          <a class="problem-row" href={problemPath(problem.slug)}>
+            <span class="problem-number" aria-label={`Problem ${problem.number}`}>
+              {String(problem.number).padStart(2, '0')}
+            </span>
+            <span class="problem-title">{problem.title}</span>
+            <span class="problem-topic">
+              {problem.topic.name} / {problem.subtopic.name}
+            </span>
+            <DifficultyIndicator difficulty={problem.difficulty} />
+            <span class="problem-languages">
+              {problem.solutions.map(({ language }) => LANGUAGE_LABELS[language]).join(' · ')}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+) : (
+  <p class="panel p-5 text-sm text-muted">No problems in this section yet.</p>
+)}

@@ -1,0 +1,56 @@
+---
+import { LANGUAGE_LABELS } from '@code-library/shared/constants';
+import type { Solution } from '@code-library/shared/content';
+import { Code } from 'astro:components';
+import { shikiThemes } from '../lib/markdown-config.mjs';
+
+interface Props {
+  source: string;
+  language: Solution['language'];
+}
+
+const { source, language } = Astro.props;
+---
+
+<div class="code-frame" data-code-frame>
+  <div class="code-toolbar">
+    <span>{LANGUAGE_LABELS[language]}</span>
+    <div class="flex items-center gap-2">
+      <span role="status" class="text-xs text-muted"></span>
+      <button
+        type="button"
+        class="control copy-button"
+        data-copy-source={JSON.stringify(source)}
+        hidden
+      >
+        Copy code
+      </button>
+    </div>
+  </div>
+  <div
+    class="code-scroll"
+    tabindex="0"
+    role="region"
+    aria-label={`${LANGUAGE_LABELS[language]} code`}
+  >
+    <Code code={source} lang={language} themes={shikiThemes} />
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-source]').forEach((button) => {
+    const status = button.closest('[data-code-frame]')?.querySelector('[role="status"]');
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      if (!status) return;
+      status.textContent = '';
+      try {
+        const raw: string = JSON.parse(button.dataset.copySource ?? '""');
+        await navigator.clipboard.writeText(raw);
+        status.textContent = 'Copied';
+      } catch {
+        status.textContent = 'Select the code to copy manually.';
+      }
+    });
+  });
+</script>

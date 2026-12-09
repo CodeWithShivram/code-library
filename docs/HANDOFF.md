@@ -185,6 +185,21 @@ All are pinned in the web workspace, with one root lockfile.
   The production build generated the Astro homepage and Pagefind index, the
   admin SPA, and a dry-run Worker bundle. All nine Playwright smoke tests
   passed, including the catalog list and counts on the built homepage.
-- Phase 3 covers public website work. Navigation and
-  individual problem pages, search and filters, private editing, bulk upload,
-  publishing, and free deployment are tracked in the seven-phase plan.
+- Later phases cover search and filters, private editing, bulk upload,
+  publishing, and free deployment.
+
+## Phase 3 public website
+
+- Astro generates 25 catalog pages: the homepage, problem directory, topic
+  index, two topic pages, eight subtopic pages, and twelve problem pages.
+  Shared navigation and lists use the catalog loader and configured base path.
+- Problem pages render sanitized Markdown and Shiki-highlighted solutions.
+  Tabs are keyboard accessible, and theme and language choices persist in
+  local storage. The copy button sends the original catalog string to the
+  clipboard API. Windows Chromium uses native CRLF for plain-text clipboard
+  content. The browser test checks the exact API input and the pasted text.
+- Content validation, type checks, lint, formatting, and production builds
+  passed. All 70 Vitest tests and 15 Playwright tests passed. The Playwright
+  suite passed at both the root and `/code-library/`. All 25 canonical URLs
+  and sitemap entries used the configured repository base, and the
+  production builds generated a Pagefind index.

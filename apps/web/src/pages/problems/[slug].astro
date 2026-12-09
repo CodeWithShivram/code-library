@@ -1,0 +1,108 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import DifficultyIndicator from '../../components/DifficultyIndicator.astro';
+import LanguageSelector from '../../components/LanguageSelector.astro';
+import Markdown from '../../components/Markdown.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import Layout from '../../layouts/Layout.astro';
+import { problemPath, sitePath, subtopicPath, topicPath } from '../../lib/paths';
+import { getSiteCatalog } from '../../lib/site-catalog.server';
+
+export async function getStaticPaths() {
+  const { topics, problems } = await getSiteCatalog();
+  return problems.map((problem, index) => ({
+    params: { slug: problem.slug },
+    props: { problem, topics, previous: problems[index - 1], next: problems[index + 1] },
+  }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { problem, topics, previous, next } = Astro.props;
+const { topic, subtopic } = problem;
+---
+
+<Layout
+  title={`${problem.title} · CodeLibrary`}
+  description={`Practice ${problem.title}, a ${problem.difficulty} ${subtopic.name.toLowerCase()} problem with worked solutions.`}
+>
+  <Breadcrumbs
+    items={[
+      { label: 'Home', href: sitePath() },
+      { label: topic.name, href: topicPath(topic.slug) },
+      { label: subtopic.name, href: subtopicPath(topic.slug, subtopic.slug) },
+      { label: problem.title },
+    ]}
+  />
+  <div class="problem-layout">
+    <Sidebar topics={topics} activeSubtopicId={subtopic.id} />
+    <article class="min-w-0" data-pagefind-body>
+      <header class="page-heading problem-page-heading">
+        <p class="problem-number">Problem {String(problem.number).padStart(2, '0')}</p>
+        <h1>{problem.title}</h1>
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <DifficultyIndicator difficulty={problem.difficulty} />
+          {problem.tags.map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
+        </div>
+      </header>
+
+      <section class="section-block" aria-labelledby="statement">
+        <h2 id="statement">Problem statement</h2>
+        <Markdown source={problem.statement} />
+      </section>
+
+      <section class="section-block" aria-labelledby="examples">
+        <h2 id="examples">Examples</h2>
+        <ol class="grid gap-3">
+          {problem.examples.map((example, index) => (
+            <li class="example panel">
+              <h3>Example {index + 1}</h3>
+              <dl>
+                <dt>Input</dt>
+                <dd>
+                  <code>{example.input}</code>
+                </dd>
+                <dt>Output</dt>
+                <dd>
+                  <code>{example.output}</code>
+                </dd>
+              </dl>
+              {example.explanation && <Markdown source={example.explanation} />}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="section-block" aria-labelledby="constraints">
+        <h2 id="constraints">Constraints</h2>
+        <ul class="ml-5 list-disc space-y-1.5 text-muted">
+          {problem.constraints.map((constraint) => (
+            <li>{constraint}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="section-block" aria-labelledby="solutions">
+        <h2 id="solutions">Solutions</h2>
+        <LanguageSelector solutions={problem.solutions} />
+      </section>
+
+      <nav class="problem-pager" aria-label="Problem navigation" data-pagefind-ignore>
+        {previous && (
+          <a class="panel" href={problemPath(previous.slug)}>
+            <span>← Previous problem</span>
+            <strong>{previous.title}</strong>
+          </a>
+        )}
+        {next && (
+          <a class="panel ml-auto text-right" href={problemPath(next.slug)}>
+            <span>Next problem →</span>
+            <strong>{next.title}</strong>
+          </a>
+        )}
+      </nav>
+    </article>
+  </div>
+</Layout>
