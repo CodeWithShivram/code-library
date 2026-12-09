@@ -2,7 +2,7 @@
 
 ## Local checks
 
-Run `npm ci` from the root. Use `npm run check`, `npm run test`,
+Run `npm ci` from the root. Use `npm run content:validate`, `npm run check`, `npm run test`,
 `npm run lint`, `npm run format:check`, `npm run build`, and
 `git diff --check HEAD`. Use `npm run format` to apply formatting. The
 format scripts cover app, package, and test source and tooling. The shared
@@ -12,9 +12,10 @@ documentation and embedded code examples outside the automated formatting scope.
 | Suite | Command | Current coverage |
 | --- | --- | --- |
 | Shared | `npm run test:shared` | IDs, slugs, limits, content, exact code preservation, private and public boundaries, and API schemas |
+| Catalog | `npm run test --workspace=@code-library/web` | Markdown load and lookup, literal code blocks, invalid metadata, uniqueness, references, and sample coverage |
 | API | `npm run test:api` | Worker entry point and isolated Hono fixtures in the official Cloudflare Vitest runtime |
 | Admin | `npm run test --workspace=@code-library/admin` | Routes, focus, placeholder state, error boundary, and public environment configuration in jsdom |
-| Smoke | `npm run test:e2e` | Public content and syntax highlighting, mobile layout, admin navigation and placeholders, and live HTTP response schemas |
+| Smoke | `npm run test:e2e` | Public catalog list and counts, mobile layout, admin navigation and placeholders, and live HTTP response schemas |
 
 Install Playwright Chromium with `npm exec -- playwright install chromium`.
 The smoke command builds first, then Playwright manages local web and admin
@@ -28,9 +29,9 @@ credentials, D1 database, or live service.
 
 | Layer | Planned coverage |
 | --- | --- |
-| Vitest unit tests | Schema boundaries, slug/ID rules, duplicate matching, Markdown round trips and sanitization, generated paths, and deployment state transitions. |
-| Integration tests | Worker with local D1 and mocked GitHub/OAuth, session lifecycle, rejected accounts, CSRF and Origin checks, upload limits, foreign keys, publish retries, Git conflicts, and stale or failed deployments. |
-| Playwright | Static navigation, theme, responsive layout, keyboard access, code copy, search and filters. Admin login via fixtures, CRUD, bulk import, preview, publish status, and rollback. |
+| Vitest unit tests | Markdown rendering and sanitization, upload validation, and exact ID and slug conflicts. |
+| Integration tests | Protected Worker routes, session lifecycle, CSRF and Origin checks, and mocked GitHub publishing. |
+| Playwright | Public browsing, search and filters, admin sign-in fixtures, editing, and bulk upload. |
 | Artifact and release checks | Check links, metadata, sitemap, robots.txt, and Pagefind under the Pages base path. Scan public HTML and search indexes for seeded private markers. Verify failed builds leave the last artifact live. |
 
 Use synthetic fixtures, temporary storage, and mocked integrations in CI.

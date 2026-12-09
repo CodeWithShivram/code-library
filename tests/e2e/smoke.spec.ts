@@ -11,7 +11,7 @@ const admin = 'http://127.0.0.1:14173';
 const api = 'http://127.0.0.1:18787';
 
 test.describe('web browser', () => {
-  test('renders the production homepage with Markdown and Shiki', async ({ page }) => {
+  test('renders the production homepage with the Markdown catalog', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('console', (message) => {
@@ -19,9 +19,13 @@ test.describe('web browser', () => {
     });
     expect((await page.goto(web))?.status()).toBe(200);
     await expect(page.getByRole('heading', { name: APPLICATION_NAME, exact: true })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Prefix sums' })).toBeVisible();
-    await expect(page.getByText(/without scanning the range again/)).toBeVisible();
-    await expect(page.locator('pre code span[style*="--shiki-dark"]').first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Problem catalog' })).toBeVisible();
+    await expect(
+      page.getByText('2 topics · 8 subtopics · 12 problems · 36 solutions'),
+    ).toBeVisible();
+    await expect(page.getByRole('listitem')).toHaveCount(12);
+    await expect(page.getByText('Two Sum', { exact: true })).toBeVisible();
+    await expect(page.getByText('Factorial', { exact: true })).toBeVisible();
     expect(errors).toEqual([]);
   });
 

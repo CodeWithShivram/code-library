@@ -31,10 +31,11 @@ The admin shell is for local development. Keep it off production until server-si
 authentication and authorization are in place. `apps/api/` contains the Hono
 health and version endpoints. `packages/shared/` exports TypeScript and Zod
 contracts for all three apps. `packages/config/` holds reusable TypeScript,
-ESLint, and Prettier configurations. `content/` is reserved for published Markdown.
+ESLint, and Prettier configurations. `content/` holds the Markdown catalog
+used by the public homepage.
 
-The Step 1.9 local Phase 1 audit passed on Windows. GitHub push approval and
-Linux CI verification are pending.
+The Phase 1 foundation passed its local audit and was pushed to GitHub.
+Phase 2 adds the catalog locally. Linux CI and hosting remain planned.
 See the [audit status](docs/IMPLEMENTATION_PLAN.md#phase-1-release-audit).
 
 ## Local development
@@ -44,10 +45,12 @@ All commands are run from the root of the project, from a terminal:
 | Command                   | Action                                           |
 | :------------------------ | :----------------------------------------------- |
 | `npm ci` | Installs the versions in the root lockfile |
+| `npm run content:validate` | Validates Markdown metadata, file paths, and catalog references |
+| `npm run content:stats` | Counts topics, subtopics, problems, and solutions |
 | `npm run build:shared` | Emits shared JavaScript and TypeScript declarations |
 | `npm run test:shared` | Runs the shared contract tests |
 | `npm run check` | Type-checks the application and shared workspaces |
-| `npm run test` | Runs the shared, admin, and Worker Vitest suites |
+| `npm run test` | Runs the catalog, shared, admin, and Worker Vitest suites |
 | `npm run lint` | Lints application, package, and test source |
 | `npm run format` / `npm run format:check` | Formats or checks the configured source files |
 | `npm exec -- playwright install chromium` | Installs the Chromium version required by Playwright |

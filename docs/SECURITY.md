@@ -37,9 +37,8 @@ and traces out of Git.
 ## Publishing permissions
 
 Use a separate GitHub App installation scoped to the one approved repository.
-The Worker mints short-lived installation tokens for distinct operations.
-Allow Contents write only for publishing, and Actions read for deployment
-tracking where required. Keep Workflow write and all administration
+Use short-lived installation tokens. Allow Contents write only for
+publishing. Keep Workflow write and all administration
 permissions disabled. Use fixed owner, repo, branch, and content path
 allowlists. GitHub permissions apply at repository scope, so worker-side path
 checks and publishing credential isolation remain necessary. Verify repository
@@ -60,11 +59,8 @@ scoped GitHub Actions job identity for Pages deployment.
 - Initially cap bulk uploads at 20 Markdown files, 256 KiB per file, and
   2 MiB per request. Reject oversized input before parsing, bound Markdown
   and YAML parser complexity, and verify limits under Worker runtime quotas.
-- Rate-limit login attempts and mutations with bounded state. Confirm
-  destructive changes and rollback, and bind the confirmation to the
-  validated revision. Audit actor ID, action, object ID, result, timestamp,
-  and correlation ID. Exclude content bodies, credentials, session IDs, and
-  OAuth material from logs.
+- Rate-limit login attempts and mutations. Confirm destructive changes.
+  Exclude content bodies, credentials, session IDs, and OAuth material from logs.
 - Use Worker secret bindings for production secrets and ignored local
   `.dev.vars` for local values. Keep secrets out of Git, CI logs, rendered
   artifacts, and frontend bundles. Revoke exposed tokens, rotate affected

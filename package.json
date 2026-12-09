@@ -21,6 +21,8 @@
     "build:web": "npm run build --workspace=@code-library/web",
     "build:admin": "npm run build --workspace=@code-library/admin",
     "build:api": "npm run build --workspace=@code-library/api",
+    "content:validate": "npm run content:validate --workspace=@code-library/web",
+    "content:stats": "npm run content:stats --workspace=@code-library/web",
     "preview:web": "npm run preview --workspace=@code-library/web --",
     "preview:admin": "npm run preview --workspace=@code-library/admin --",
     "check": "npm run check --workspaces --if-present",

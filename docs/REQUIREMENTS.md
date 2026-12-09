@@ -1,33 +1,18 @@
 # Requirements
 
-CodeLibrary is a publicly accessible coding problem and solution library.
-Visitors browse without accounts, advertisements, or subscriptions. Only the
-authorized GitHub account may manage and publish content. Operate within
-provider free tiers and keep the last successful public site available during
-admin outages or failed deployments.
+CodeLibrary is a free public library of coding problems and solutions.
+Visitors can browse without accounts, advertisements, or subscriptions.
+Only the authorized GitHub account may manage and publish content.
 
-## Public site
-
-| ID | Requirement |
+| Phase | Requirement |
 | --- | --- |
-| PUB-01 | Homepage navigation by topic and subtopic, with individual problem pages. |
-| PUB-02 | Show Markdown statements, examples, constraints, and multiple language solutions with syntax highlighting, copy controls, and time and space complexity per solution. |
-| PUB-03 | Provide instant full-text search and filters by topic, subtopic, difficulty, and tag. |
-| PUB-04 | Support light and dark themes, mobile and desktop layouts, and accessible keyboard navigation. |
-| PUB-05 | Use stable SEO-friendly URLs, metadata, sitemap, and robots.txt. Set up Google Search Console after launch approval. |
-| PUB-06 | Automatically deploy approved content and keep the public site static and independent of the admin API. |
+| 1. Project foundation | Maintain the npm workspaces, Astro web app, React admin shell, Worker API, shared contracts, and local checks. Locally complete. |
+| 2. Content storage and sample problems | Store public topics, subtopics, and problems as Markdown with YAML metadata. Validate the catalog and show real problems and counts on the homepage. |
+| 3. Public website | Browse by topic and subtopic. Show individual problems with statements, examples, constraints, highlighted solutions, and per-language complexity. Support keyboard navigation and mobile layouts. |
+| 4. Search and filters | Use Pagefind to search public pages and filter by topic, subtopic, difficulty, and tag. |
+| 5. Admin authentication and content management | Provide secure sign-in and sign-out for one authorized account. Create, edit, and delete catalog entries with simple Markdown and code fields. Keep drafts private. |
+| 6. Bulk upload and publishing | Accept bounded Markdown uploads, report validation and exact ID or slug conflicts, and publish approved content to GitHub. |
+| 7. Testing and free deployment | Verify critical public and admin flows, then deploy the approved static site and admin services within free-tier limits. |
 
-## Admin
-
-| ID | Requirement |
-| --- | --- |
-| ADM-01 | Provide secure login and logout and a dashboard with content counts and deployment status. |
-| ADM-02 | Let the administrator create, edit, and delete topics, subtopics, and problems, and manage difficulty, tags, and multiple solutions with per-solution complexity. |
-| ADM-03 | Provide Markdown editing, syntax-aware code editing, and live preview before publication. |
-| ADM-04 | Support bounded bulk Markdown upload, duplicate detection, and clear item-level validation and errors. |
-| ADM-05 | Keep drafts private and display the draft, publishing, published, and deployment-failed states. Automatically deploy approved changes and report outcomes. |
-| ADM-06 | Show content version history and support confirmed rollback and deletion. |
-
-The [architecture](ARCHITECTURE.md), [content schema](CONTENT_SCHEMA.md),
-[security requirements](SECURITY.md), and [test plan](TESTING.md) define the
-data and operational constraints used to accept these requirements.
+See the [implementation plan](IMPLEMENTATION_PLAN.md) for current status and
+the [content schema](CONTENT_SCHEMA.md) for the catalog format.

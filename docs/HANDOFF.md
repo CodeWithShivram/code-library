@@ -3,13 +3,14 @@
 ## Current baseline
 
 - Step 1.9 passed the final local Phase 1 audit on Windows on 2026-12-09.
+  The audited baseline (`a079104`) was subsequently pushed to GitHub `main`.
   The five workspaces cover the web, admin, Worker, shared contracts, and
-  shared tooling. Production content and workflows remain pending.
+  shared tooling. Phase 2 added the initial Markdown catalog locally.
 - The verified environment uses Node.js 26.13.1, npm 11.20.0, and Astro
   7.4.14 from the root lockfile. The current Node engine requirement is
   `>=22.23.4`. Keep dependencies and the toolchain stable until compatibility
   is tested for the next approved step.
-- The production build generates the verification page and Pagefind bundle in
+- The production build generates the catalog homepage and Pagefind bundle in
   `apps/web/dist/`. Use the [deployment settings](DEPLOYMENT.md) for GitHub
   Pages paths and SEO URLs. The search UI and production content are pending.
 
@@ -47,7 +48,7 @@ All are pinned in the web workspace, with one root lockfile.
 | `@testing-library/jest-dom` | 8.0.0 |
 | `jsdom` | 31.0.1 |
 
-## Verification
+## Earlier foundation verification
 
 - `npm ls --workspaces --depth=0`, Astro Check (zero diagnostics),
   `npm run build:web`, `npm run build`, and `git diff --check HEAD` passed.
@@ -69,9 +70,9 @@ All are pinned in the web workspace, with one root lockfile.
 - Headless Chrome verified desktop light-mode navigation, direct loading of
   `/problems/new`, and mobile dark-mode navigation, including Escape and
   focus restoration. The test served the local build with an SPA fallback.
-- Local `main` tracks `origin/main` at the GitHub repository
-  `CodeWithShivram/code-library`. The remote branch points to the original
-  Astro commit `3b51e3a`. The approved migration (`b115507`) and web
+- Local `main` tracked `origin/main` at the GitHub repository
+  `CodeWithShivram/code-library`. At this stage, the remote branch pointed
+  to the original Astro commit `3b51e3a`. The approved migration (`b115507`) and web
   foundation (`e548662`) are local commits. The documentation, admin,
   and Worker foundations each have a separate local commit.
 
@@ -170,13 +171,20 @@ All are pinned in the web workspace, with one root lockfile.
   for `refs/heads/main`, matching the local tracking reference. Push requires
   explicit approval. No deployment or GitHub configuration change occurred.
 
-## Open items
+## Phase 2 content catalog
 
-- The local Phase 1 gate passed. Obtain explicit approval before pushing
-  `main` and verify the Linux runner when CI work is approved.
-- The admin API client, server-side authentication, content workflows, and
-  configuration of Cloudflare Pages remain planned.
-- Validate the free-tier hostnames, Pages-to-Worker binding, GitHub App
-  permissions, and branch policy in the relevant approved steps.
-- In roadmap phase 3, review the shared Zod baseline and agree on the Markdown
-  round-trip grammar. Preserve the distinction between draft records and public content.
+- Markdown and YAML supply 2 topics, 8 subtopics, 12 original problems, and
+  36 JavaScript, Python, and Java solutions. The homepage lists the validated
+  records with live counts.
+- Astro and the catalog CLI use the same Node-only loader. The shared
+  contracts keep filesystem dependencies out of browser and Worker code.
+  Use `npm run content:validate` and `npm run content:stats` from the root.
+  See the [content schema](CONTENT_SCHEMA.md).
+- All 69 Vitest tests passed, including 12 catalog tests for lookups, source
+  formatting, invalid metadata, unique IDs and slugs, and parent references.
+  The production build generated the Astro homepage and Pagefind index, the
+  admin SPA, and a dry-run Worker bundle. All nine Playwright smoke tests
+  passed, including the catalog list and counts on the built homepage.
+- Phase 3 covers public website work. Navigation and
+  individual problem pages, search and filters, private editing, bulk upload,
+  publishing, and free deployment are tracked in the seven-phase plan.

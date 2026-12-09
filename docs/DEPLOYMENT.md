@@ -1,7 +1,8 @@
 # Deployment
 
 Target services and pipelines are planned. The local production build currently
-writes static HTML and the generated `pagefind/` bundle to `apps/web/dist/`.
+writes the static catalog homepage and the generated `pagefind/` bundle to
+`apps/web/dist/`.
 
 Set these process environment variables before building the public site.
 The root `.env.example` lists placeholders.
@@ -30,7 +31,7 @@ Use a public GitHub repository for Pages on GitHub Free. Set minimal job
 permissions and give the deployment job only the permissions needed to promote
 its artifact. Keep a single production deploy running at a time, verify the
 candidate is current, and promote only successful artifacts. Preserve the
-previous artifact on failure and record the commit, run, and deployment IDs.
+previous artifact on failure.
 Verify that a GitHub App-authored push triggers the release workflow.
 [Triggering GitHub Actions workflows](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
 
@@ -45,7 +46,6 @@ free plans. [GitHub Pages limits](https://docs.github.com/en/pages/getting-start
 · [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
 · [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/)
 
-Use the reviewed rollback process in [architecture](ARCHITECTURE.md).
 After the public URL and sitemap are verified, submit the sitemap in Google
 Search Console using an appropriate verification method.
 

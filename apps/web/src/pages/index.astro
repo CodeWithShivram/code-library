@@ -1,12 +1,16 @@
 ---
 import { APPLICATION_NAME } from '@code-library/shared/constants';
 import { shortDescriptionSchema } from '@code-library/shared/primitives';
-import { Content as Sample } from '../components/FoundationSample.md';
+import { root } from 'astro:config/server';
 import Layout from '../layouts/Layout.astro';
+import { getCatalogStats, loadCatalog } from '../lib/catalog.server';
 
 const description = shortDescriptionSchema.parse(
   'A free library of coding problems and solutions across programming languages.',
 );
+const catalog = await loadCatalog(new URL('../../content/', root));
+const stats = getCatalogStats(catalog);
+const summary = `${stats.topics} topics · ${stats.subtopics} subtopics · ${stats.problems} problems · ${stats.solutions} solutions`;
 ---
 
 <Layout title={APPLICATION_NAME} description={description}>
@@ -15,19 +19,25 @@ const description = shortDescriptionSchema.parse(
     <p class="mt-3 max-w-xl text-lg text-muted">{description}</p>
   </header>
 
-  <article
-    class="sample rounded-panel border border-line bg-surface p-5 sm:p-8"
-    aria-labelledby="sample-title"
-    data-pagefind-body
-    data-topic="Algorithms"
-    data-subtopic="Arrays"
-    data-difficulty="Easy"
-    data-tag="TypeScript"
-    data-pagefind-filter="topic[data-topic], subtopic[data-subtopic], difficulty[data-difficulty], tag[data-tag]"
-  >
-    <h2 id="sample-title" class="text-xl font-semibold" data-pagefind-meta="title">
-      Prefix sums
+  <section aria-labelledby="catalog-title" data-pagefind-body>
+    <h2 id="catalog-title" class="text-2xl font-semibold">
+      Problem catalog
     </h2>
-    <Sample />
-  </article>
+    <p class="mt-2 text-muted">{summary}</p>
+    <div class="mt-6 grid gap-5 sm:grid-cols-2">
+      {catalog.getTopics().map((topic) => (
+        <section class="min-w-0 rounded-panel border border-line bg-surface p-5">
+          <h3 class="text-lg font-semibold">{topic.name}</h3>
+          <ul class="mt-3 divide-y divide-line" role="list">
+            {catalog.getProblemsByTopic(topic.id).map((problem) => (
+              <li class="flex flex-wrap items-baseline justify-between gap-x-3 py-2">
+                <span>{problem.title}</span>
+                <span class="text-sm text-muted capitalize">{problem.difficulty}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
 </Layout>
