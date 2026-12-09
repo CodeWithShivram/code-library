@@ -30,6 +30,16 @@ commands as `npm run astro -w @code-library/web -- dev status` (or `stop` or `lo
 Use `npm run dev:api` for the local Worker and `npm run build:api` for a
 non-deploying bundle check. Keep credentials out of environment examples.
 
+Use the single root lockfile. Shared contracts must run in browsers and
+Workers without provider credentials or Node-specific APIs. Keep the draft
+and published models separate.
+
+Run `npm run check`, `npm run test`, `npm run lint`, and
+`npm run format:check` before committing. Install Chromium with
+`npm exec -- playwright install chromium` before the first
+`npm run test:e2e`. See [testing](docs/TESTING.md) for the local servers and
+coverage.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build

@@ -7,6 +7,14 @@ omit request URLs, headers, bodies, and environment values. CORS is a browser
 policy. Future private routes still require authentication and authorization.
 Plan service-level rate limiting before exposing an admin API.
 
+Shared modules use browser-compatible code and carry no provider credentials.
+The published problem schema rejects private fields. Publication-ready
+validation and projection are schema operations. Route authorization,
+Markdown sanitization, and draft storage isolation remain application
+responsibilities. Tests use synthetic data and start the Worker locally.
+Keep environment overrides, PEM keys, Wrangler state, and Playwright reports
+and traces out of Git.
+
 ## Identity, sessions, and requests
 
 - Use a dedicated GitHub App OAuth flow for login with no repository

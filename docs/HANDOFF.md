@@ -2,9 +2,9 @@
 
 ## Current baseline
 
-- Phase 1, Step 1.7 adds the local `@code-library/api` Worker alongside
-  `@code-library/admin` and `@code-library/web`. Shared packages, content,
-  root tests, and workflows remain directory placeholders.
+- Step 1.8 completes the baseline shared and configuration workspaces and
+  local browser and HTTP smoke tests alongside the web, admin, and Worker
+  workspaces. Production content and workflows remain pending.
 - The verified environment uses Node.js 26.13.1, npm 11.20.0, and Astro
   7.4.14 from the root lockfile. The current Node engine requirement is
   `>=22.23.4`. Keep dependencies and the toolchain stable until compatibility
@@ -75,7 +75,7 @@ All are pinned in the web workspace, with one root lockfile.
   foundation (`e548662`) are local commits. The documentation, admin,
   and Worker foundations each have a separate local commit.
 
-## Phase 1 release audit
+## Earlier Phase 1 release audit
 
 - `npm ls --workspaces --depth=0`, `npm run check`, `npm run test`,
   `npm run build`, and `git diff --check HEAD` passed. Astro reported zero
@@ -91,8 +91,8 @@ All are pinned in the web workspace, with one root lockfile.
   the three committed revisions or current index. The sample environment
   files contain placeholders.
 - GitHub `main` was verified at `3b51e3a`. No release commit or push was
-  made. Phase 1 remains open until Steps 1.7 and 1.8 and the release checks
-  pass.
+  made. Steps 1.7 and 1.8 subsequently completed locally. The final release
+  audit remains pending.
 
 ## Step 1.7 recovery and verification
 
@@ -113,13 +113,33 @@ All are pinned in the web workspace, with one root lockfile.
   `npm run build` passed across the applicable workspaces. The test total
   was 32, and the API build used Wrangler dry-run.
 
+## Step 1.8 verification
+
+- Zod 4.6.7 contracts separate incomplete drafts, publication-ready records,
+  published data, and API envelopes. The apps consume shared constants, web
+  validates the sample page description, and the Worker uses shared response
+  types. Source exports resolve in the app bundlers and tests. The shared
+  build emits JavaScript and declarations.
+- The TypeScript base permits source imports in consuming workspaces. The
+  shared emit rewrites relative TypeScript extensions. The Worker initializes
+  shared defaults after importing the constants.
+- ESLint and Prettier passed. Vitest 5.1.2 passed 25 shared, 22 Worker, and
+  10 admin tests. Playwright 1.65.2 passed 5 Chromium and 4 HTTP tests against
+  local servers. That is 66 unique passing tests.
+- The root lockfile installed in an isolated copy. Workspace checks and
+  builds passed there before any app build output existed. The build produced
+  shared declarations and JavaScript, Astro and Pagefind output, the Vite SPA,
+  and a dry-run Worker bundle. See [testing](TESTING.md) for commands.
+- Environment example secret fields are empty. Secret-safe scans found no
+  active credentials in the proposed changes. Local credentials, runtime
+  state, and smoke test artifacts are ignored.
+
 ## Open items
 
-- Proceed to Step 1.8 for shared contracts and testing infrastructure.
-  Keep the Phase 1 release gate open until Step 1.8 and a final audit pass.
+- Keep the Phase 1 release gate open. Step 1.9 awaits a separate audit.
 - The admin API client, server-side authentication, content workflows, and
   configuration of Cloudflare Pages remain planned.
 - Validate the free-tier hostnames, Pages-to-Worker binding, GitHub App
   permissions, and branch policy in the relevant approved steps.
-- In roadmap phase 3, agree on the shared Zod schemas and Markdown round-trip
-  grammar. Preserve the distinction between draft records and public content.
+- In roadmap phase 3, review the shared Zod baseline and agree on the Markdown
+  round-trip grammar. Preserve the distinction between draft records and public content.

@@ -29,11 +29,11 @@ The Astro workspace lives in `apps/web/` and has the following structure:
 The public site, React admin shell, and local Worker API are npm workspaces.
 The admin shell is for local development. Keep it off production until server-side
 authentication and authorization are in place. `apps/api/` contains the Hono
-health and version endpoints. `packages/shared/`, `packages/config/`, and
-`content/` reserve locations for shared packages and published Markdown.
+health and version endpoints. `packages/shared/` exports TypeScript and Zod
+contracts for all three apps. `packages/config/` holds reusable TypeScript,
+ESLint, and Prettier configurations. `content/` is reserved for published Markdown.
 
-Phase 1 remains open. The release baseline still requires Step 1.8 shared
-contracts, repository-wide checks, and the final audit.
+The Phase 1 release gate remains open for the Step 1.9 audit.
 See the [audit status](docs/IMPLEMENTATION_PLAN.md#phase-1-release-audit).
 
 ## Local development
@@ -43,9 +43,17 @@ All commands are run from the root of the project, from a terminal:
 | Command                   | Action                                           |
 | :------------------------ | :----------------------------------------------- |
 | `npm ci` | Installs the versions in the root lockfile |
+| `npm run build:shared` | Emits shared JavaScript and TypeScript declarations |
+| `npm run test:shared` | Runs the shared contract tests |
+| `npm run check` | Type-checks the application and shared workspaces |
+| `npm run test` | Runs the shared, admin, and Worker Vitest suites |
+| `npm run lint` | Lints application, package, and test source |
+| `npm run format` / `npm run format:check` | Formats or checks the configured source files |
+| `npm exec -- playwright install chromium` | Installs the Chromium version required by Playwright |
+| `npm run test:e2e` | Builds and runs local Chromium and Worker HTTP smoke tests |
 | `npm run dev -- --background` | Starts the web dev server in background mode |
 | `npm run dev:admin` | Runs the admin shell at `http://127.0.0.1:5173` |
-| `npm run build` | Builds the web and admin sites and bundles the Worker with Wrangler dry-run |
+| `npm run build` | Builds shared first, builds web and admin, and bundles the Worker with Wrangler dry-run |
 | `npm run dev:api` | Starts the Worker locally at `http://127.0.0.1:8787` |
 | `npm run check:api` | Generates local Worker types and runs strict TypeScript |
 | `npm run test:api` | Runs the API tests using the local Workers runtime |

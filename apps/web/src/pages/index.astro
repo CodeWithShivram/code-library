@@ -1,13 +1,17 @@
 ---
+import { APPLICATION_NAME } from '@code-library/shared/constants';
+import { shortDescriptionSchema } from '@code-library/shared/primitives';
 import { Content as Sample } from '../components/FoundationSample.md';
 import Layout from '../layouts/Layout.astro';
 
-const description = 'A free library of coding problems and solutions across programming languages.';
+const description = shortDescriptionSchema.parse(
+  'A free library of coding problems and solutions across programming languages.',
+);
 ---
 
-<Layout title="CodeLibrary" description={description}>
+<Layout title={APPLICATION_NAME} description={description}>
   <header class="mb-9">
-    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">CodeLibrary</h1>
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{APPLICATION_NAME}</h1>
     <p class="mt-3 max-w-xl text-lg text-muted">{description}</p>
   </header>
 
@@ -21,7 +25,9 @@ const description = 'A free library of coding problems and solutions across prog
     data-tag="TypeScript"
     data-pagefind-filter="topic[data-topic], subtopic[data-subtopic], difficulty[data-difficulty], tag[data-tag]"
   >
-    <h2 id="sample-title" class="text-xl font-semibold" data-pagefind-meta="title">Prefix sums</h2>
+    <h2 id="sample-title" class="text-xl font-semibold" data-pagefind-meta="title">
+      Prefix sums
+    </h2>
     <Sample />
   </article>
 </Layout>

@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
   --background: light-dark(#f5f7f9, #111923);
@@ -10,7 +10,7 @@
   --content-gap: 1.25rem;
   --panel-radius: 0.875rem;
   --font-system: system-ui, sans-serif;
-  --font-code: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --font-code: ui-monospace, 'Cascadia Mono', Consolas, monospace;
 }
 
 @layer base {
@@ -18,7 +18,7 @@
     color-scheme: light;
   }
 
-  :root[data-theme="dark"] {
+  :root[data-theme='dark'] {
     color-scheme: dark;
   }
 
@@ -78,8 +78,8 @@ main pre {
   tab-size: 2;
 }
 
-:root[data-theme="dark"] main pre,
-:root[data-theme="dark"] main pre span {
+:root[data-theme='dark'] main pre,
+:root[data-theme='dark'] main pre span {
   color: var(--shiki-dark, inherit) !important;
   background-color: var(--shiki-dark-bg, transparent) !important;
 }

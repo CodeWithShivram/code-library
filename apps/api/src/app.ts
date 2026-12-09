@@ -1,4 +1,13 @@
 import { Hono } from 'hono';
+import { API_VERSION } from '@code-library/shared/constants';
+import type {
+  ApiErrorCode,
+  ApiErrorResponse,
+  ApiSuccess,
+  HealthData,
+  VersionData,
+  RequestId,
+} from '@code-library/shared/api';
 import type { Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { cors } from 'hono/cors';
@@ -11,7 +20,7 @@ export const MAX_BODY_BYTES = 16 * 1024;
 
 type RequestLog = {
   event: 'http_request';
-  requestId: string;
+  requestId: RequestId;
   method: string;
   status: number;
   durationMs: number;
@@ -19,25 +28,37 @@ type RequestLog = {
 
 type ApiContext = {
   Bindings: ApiBindings;
-  Variables: { requestId: string; config: NonNullable<ReturnType<typeof readEnvironment>> };
+  Variables: { requestId: RequestId; config: NonNullable<ReturnType<typeof readEnvironment>> };
 };
 
 const logMethods = new Set(['GET', 'HEAD', 'OPTIONS', 'POST', 'PUT', 'PATCH', 'DELETE']);
 
-function success(context: Context<ApiContext>, data: object) {
-  return context.json({ success: true, data, requestId: context.get('requestId') }, 200);
+function success<T extends object>(context: Context<ApiContext>, data: T) {
+  const response = {
+    success: true,
+    data,
+    requestId: context.get('requestId'),
+  } satisfies ApiSuccess<T>;
+  return context.json(response, 200);
 }
 
 function failure(
   context: Context<ApiContext>,
   status: 403 | 404 | 413 | 500 | 503,
-  code: string,
+  code: ApiErrorCode,
   message: string,
 ) {
-  return context.json({ success: false, error: { code, message }, requestId: context.get('requestId') }, status);
+  const response = {
+    success: false,
+    error: { code, message },
+    requestId: context.get('requestId'),
+  } satisfies ApiErrorResponse;
+  return context.json(response, status);
 }
 
-export function createApp(writeLog: (record: RequestLog) => void = (record) => console.info(JSON.stringify(record))) {
+export function createApp(
+  writeLog: (record: RequestLog) => void = (record) => console.info(JSON.stringify(record)),
+) {
   const app = new Hono<ApiContext>();
 
   app.use('*', async (context, next) => {
@@ -59,11 +80,14 @@ export function createApp(writeLog: (record: RequestLog) => void = (record) => c
     });
   });
 
-  app.use('*', secureHeaders({
-    contentSecurityPolicy: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] },
-    referrerPolicy: 'no-referrer',
-    xFrameOptions: 'DENY',
-  }));
+  app.use(
+    '*',
+    secureHeaders({
+      contentSecurityPolicy: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] },
+      referrerPolicy: 'no-referrer',
+      xFrameOptions: 'DENY',
+    }),
+  );
 
   app.use('*', async (context, next) => {
     const config = readEnvironment(context.env);
@@ -77,7 +101,8 @@ export function createApp(writeLog: (record: RequestLog) => void = (record) => c
     }
 
     return cors({
-      origin: (requestOrigin) => requestOrigin === config.adminOrigin ? config.adminOrigin : undefined,
+      origin: (requestOrigin) =>
+        requestOrigin === config.adminOrigin ? config.adminOrigin : undefined,
       allowMethods: ['GET', 'HEAD', 'OPTIONS'],
       allowHeaders: ['Content-Type'],
       exposeHeaders: ['X-Request-Id'],
@@ -85,20 +110,33 @@ export function createApp(writeLog: (record: RequestLog) => void = (record) => c
     })(context, next);
   });
 
-  app.use('*', bodyLimit({
-    maxSize: MAX_BODY_BYTES,
-    onError: (context) => failure(context, 413, 'PAYLOAD_TOO_LARGE', 'The request body exceeds the allowed size.'),
-  }));
+  app.use(
+    '*',
+    bodyLimit({
+      maxSize: MAX_BODY_BYTES,
+      onError: (context) =>
+        failure(context, 413, 'PAYLOAD_TOO_LARGE', 'The request body exceeds the allowed size.'),
+    }),
+  );
 
-  const health = (context: Context<ApiContext>) => success(context, { status: 'ok' });
+  const health = (context: Context<ApiContext>) =>
+    success(context, { status: 'ok' } satisfies HealthData);
   app.get('/health', health);
-  app.get('/api/v1/health', health);
-  app.get('/api/v1/version', (context) => {
+  app.get(`/api/${API_VERSION}/health`, health);
+  app.get(`/api/${API_VERSION}/version`, (context) => {
     const { applicationName, apiVersion } = context.get('config');
-    return success(context, { name: applicationName, version: metadata.version, apiVersion });
+    return success(context, {
+      name: applicationName,
+      version: metadata.version,
+      apiVersion,
+    } satisfies VersionData);
   });
 
-  app.notFound((context) => failure(context, 404, 'NOT_FOUND', 'The requested endpoint does not exist.'));
-  app.onError((_error, context) => failure(context, 500, 'INTERNAL_ERROR', 'The request could not be completed.'));
+  app.notFound((context) =>
+    failure(context, 404, 'NOT_FOUND', 'The requested endpoint does not exist.'),
+  );
+  app.onError((_error, context) =>
+    failure(context, 500, 'INTERNAL_ERROR', 'The request could not be completed.'),
+  );
   return app;
 }

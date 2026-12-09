@@ -25,6 +25,13 @@ environment configuration 503. Accepted CORS preflights return 204.
 The server generates a unique request ID and mirrors it in `X-Request-Id`.
 Health covers the API handler because no database is configured.
 
+The Worker uses response types and defaults from `@code-library/shared`.
+The shared API exports provide strict schemas for success and error envelopes,
+health, version, and UUID v4 request IDs. Playwright validates live response
+bodies and checks their IDs against `X-Request-Id`. Shared pagination contracts
+accept positive decimal query parameters and cap the limit at 100. Paginated
+routes remain future work.
+
 ## Configuration
 
 Local defaults come from `apps/api/wrangler.jsonc`. Use the optional ignored

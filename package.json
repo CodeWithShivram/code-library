@@ -16,15 +16,33 @@
     "dev:web": "npm run dev --workspace=@code-library/web --",
     "dev:admin": "npm run dev --workspace=@code-library/admin --",
     "dev:api": "npm run dev --workspace=@code-library/api --",
-    "build": "npm run build --workspaces --if-present",
+    "build": "npm run build:shared && npm run build --workspace=@code-library/web --workspace=@code-library/admin --workspace=@code-library/api",
+    "build:shared": "npm run build --workspace=@code-library/shared",
     "build:web": "npm run build --workspace=@code-library/web",
     "build:admin": "npm run build --workspace=@code-library/admin",
     "build:api": "npm run build --workspace=@code-library/api",
-    "preview:web": "npm run preview --workspace=@code-library/web",
+    "preview:web": "npm run preview --workspace=@code-library/web --",
     "preview:admin": "npm run preview --workspace=@code-library/admin --",
     "check": "npm run check --workspaces --if-present",
     "check:api": "npm run check --workspace=@code-library/api",
     "test": "npm run test --workspaces --if-present",
-    "test:api": "npm run test --workspace=@code-library/api"
+    "test:api": "npm run test --workspace=@code-library/api",
+    "test:shared": "npm run test --workspace=@code-library/shared",
+    "test:e2e": "npm run build && playwright test",
+    "lint": "eslint .",
+    "format": "prettier --write \"apps/**/*.{ts,tsx,astro,mjs,json,jsonc,css,html}\" \"packages/**/*.{ts,mjs,json}\" \"tests/**/*.ts\" \"*.{ts,mjs,json}\"",
+    "format:check": "prettier --check \"apps/**/*.{ts,tsx,astro,mjs,json,jsonc,css,html}\" \"packages/**/*.{ts,mjs,json}\" \"tests/**/*.ts\" \"*.{ts,mjs,json}\""
+  },
+  "devDependencies": {
+    "@code-library/config": "*",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "eslint": "10.16.0",
+    "eslint-plugin-astro": "3.2.3",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "prettier": "3.10.2",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript-eslint": "8.75.0"
   }
 }

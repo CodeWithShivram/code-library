@@ -10,7 +10,13 @@ function AdminProviders() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Suspense fallback={<p className="p-6" role="status">Loading the admin workspace…</p>}>
+      <Suspense
+        fallback={
+          <p className="p-6" role="status">
+            Loading the admin workspace…
+          </p>
+        }
+      >
         <AdminRoutes />
       </Suspense>
     </QueryClientProvider>

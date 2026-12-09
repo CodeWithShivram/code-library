@@ -1,26 +1,30 @@
 # Testing
 
-Today, run `npm run check --workspace=@code-library/web`, `npm run build`,
-and `git diff --check HEAD` from the root. The Astro build indexes its sample
-content with Pagefind. The root `check` and `test` commands allow
-workspaces with no matching script, so their exit status alone does not
-establish test coverage.
+## Local checks
 
-Run `npm run check --workspace=@code-library/admin` and
-`npm run test --workspace=@code-library/admin` for the admin foundation.
-Vitest and React Testing Library exercise route changes, focus, placeholder
-state, the error boundary, and the public environment configuration in jsdom.
+Run `npm ci` from the root. Use `npm run check`, `npm run test`,
+`npm run lint`, `npm run format:check`, `npm run build`, and
+`git diff --check HEAD`. Use `npm run format` to apply formatting. The
+format scripts cover app, package, and test source and tooling. The shared
+Prettier configuration also supports Markdown and YAML. The scripts leave
+documentation and embedded code examples outside the automated formatting scope.
 
-Use `npm run check:api`, `npm run test:api`, and `npm run build:api` to
-verify the local Worker. The suite exercises the configured Worker entry
-point and isolated Hono fixtures using the official Cloudflare Vitest plugin.
-It requires no credentials, D1 database, or live service.
+| Suite | Command | Current coverage |
+| --- | --- | --- |
+| Shared | `npm run test:shared` | IDs, slugs, limits, content, exact code preservation, private and public boundaries, and API schemas |
+| API | `npm run test:api` | Worker entry point and isolated Hono fixtures in the official Cloudflare Vitest runtime |
+| Admin | `npm run test --workspace=@code-library/admin` | Routes, focus, placeholder state, error boundary, and public environment configuration in jsdom |
+| Smoke | `npm run test:e2e` | Public content and syntax highlighting, mobile layout, admin navigation and placeholders, and live HTTP response schemas |
 
-At the Phase 1 audit, `npm run check` passed for both active workspaces and
-`npm run test` ran 10 admin tests. No Worker or shared suites ran.
-`npm run lint`, `npm run format:check`, and `npm run test:e2e` are pending
-Step 1.8. Local headless Chrome smoke checks covered mobile web search and
-admin navigation. They were run separately from the planned Playwright suite.
+Install Playwright Chromium with `npm exec -- playwright install chromium`.
+The smoke command builds first, then Playwright manages local web and admin
+previews on ports 14321 and 14173 and a local Worker on port 18787. All three
+bind to loopback. The Worker uses separate ignored test state. Playwright
+collects failure screenshots and traces and writes an HTML report. Open it
+with `npm exec -- playwright show-report`. These tests require no OAuth
+credentials, D1 database, or live service.
+
+## Planned coverage
 
 | Layer | Planned coverage |
 | --- | --- |

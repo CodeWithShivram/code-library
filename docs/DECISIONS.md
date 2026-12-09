@@ -15,6 +15,9 @@ These records describe the design proposed for implementation review.
 | Keep the admin shell local until the server auth boundary exists | BrowserRouter owns the placeholder routes, including sign-in. TanStack Query is configured for future integration. The dashboard makes no requests, shows unavailable data, and contains no credential form or token storage. |
 | Prefer a same-origin admin API base | Default the public Vite setting to `/api`; validate developer overrides. Cloudflare Pages can serve direct SPA routes while a later Worker proxy owns `/api/*`. |
 | Test the local API in the Workers runtime | Use Hono and the official Cloudflare Vitest plugin. Generate types with Wrangler and use its dry-run bundle command. The health check reflects API availability because no database is configured. |
+| Resolve shared ESM from source in the monorepo | Let the app bundlers and Vitest resolve the same TypeScript exports. Emit JavaScript and declarations for the shared build. Share strict TypeScript and lint and format configuration while retaining Astro's strict preset. |
+| Validate drafts and public records separately | Allow partial draft data with revision tracking. Require complete data at the publication boundary and explicitly project public fields while preserving exact solution text. |
+| Run local production smoke tests | Use Chromium for the two production previews and Playwright HTTP requests against a separate local Worker. Use dedicated loopback ports and collect screenshots and traces on failure. |
 
 Record any accepted changes to these design decisions when the relevant step
 is implemented and verified.

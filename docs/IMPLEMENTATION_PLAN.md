@@ -30,24 +30,30 @@ checks returned 200 for those routes and 404 for an unknown route. The
 Cloudflare Workers integration suite passed 22 tests. Step 1.7 is complete
 locally with the verified Worker foundation in its own commit. The API has
 no database or private endpoints.
-Step 1.8 owns shared contracts and release checks.
+## Phase 1, Step 1.8
+
+Shared content and API contracts are implemented and consumed by web, admin,
+and Worker. The root scripts run TypeScript, Vitest, ESLint, Prettier, builds,
+and local Playwright checks. Validation passed with 25 shared unit tests,
+22 Worker runtime tests, 10 admin component tests, 5 Chromium browser tests,
+and 4 Worker HTTP smoke tests. A clean root lockfile install reproduced the
+type checks and builds. Step 1.8 is complete locally. Step 1.9 is pending.
 
 ## Phase 1 release audit
 
 | Milestone | Audit status |
 | --- | --- |
-| Project layout, Git and Astro initialization, and toolchain | Verified. Node.js 26.13.1 and npm 11.20.0 installed both active workspaces from the root lockfile in a separate copy. |
+| Project layout, Git and Astro initialization, and toolchain | Verified. Node.js 26.13.1 and npm 11.20.0 installed all five workspaces from the root lockfile in a separate copy. |
 | Monorepo migration and public foundation | Verified in local commits `b115507` and `e548662`. Astro built at the root and with a GitHub Pages-style base path. |
 | Project documentation | Reviewed and committed locally. The existing requirements and architecture provide the inputs for Phase 2 review. |
 | Admin foundation | Builds, type-checks, and passes 10 tests. Committed locally. |
 | Worker foundation | Step 1.7 implemented, verified, and committed locally. |
-| Shared contracts and testing infrastructure | Step 1.8 remains pending. `packages/shared` and `packages/config` are placeholders. Repository-wide lint, formatting checks, and Playwright are pending. |
-| GitHub and release | `origin/main` remains at `3b51e3a`. Local `main` is five commits ahead. The release gate remains open. |
+| Shared contracts and testing infrastructure | Step 1.8 verified locally. All 66 tests passed, including browser and HTTP smoke coverage. |
+| GitHub and release | The local `origin/main` reference is at `3b51e3a`. The release gate remains open pending the Step 1.9 audit. |
 
 Reuse [requirements](REQUIREMENTS.md) and [architecture](ARCHITECTURE.md) for
-Phase 2 acceptance review. The proposed [content schema](CONTENT_SCHEMA.md)
-defines the starting point for Step 1.8 and Phase 3. Once the shared package
-exists, carry its verified contracts and tests forward into Phase 3.
+Phase 2 acceptance review. Carry the verified shared schemas and tests into
+Phase 3. See the [content schema](CONTENT_SCHEMA.md).
 After the baseline passes, implement the published content model and
 validation path for topics, subtopics, problems, and language solutions.
 
@@ -57,7 +63,7 @@ validation path for topics, subtopics, problems, and language solutions.
 | --- | --- | --- | --- | --- | --- |
 | 1. Project initialization | Move Astro into `apps/web`, configure npm workspaces, and establish layout | — | npm resolves the web workspace and root build produces static output | Build and whitespace check | Verified and committed locally as `b115507`. |
 | 2. Requirements and architecture | Define scope, architecture, schemas, security, tests, deployment, and decisions | 1 | Required docs agree and distinguish current state from the target | File, link, consistency, build, whitespace, and secret checks | Foundation documentation reviewed and committed locally. Reuse it in Phase 2 review. |
-| 3. Shared packages and validation | Add strict TypeScript and Zod schemas with draft and public boundaries | 2 and approval | Shared workspace resolves, and schemas enforce the documented field rules | Typecheck, Vitest valid and invalid inputs | Not started |
+| 3. Shared packages and validation | Add strict TypeScript and Zod schemas with draft and public boundaries | 2 and approval | Shared workspace resolves, and schemas enforce the documented field rules | Typecheck, Vitest valid and invalid inputs | Step 1.8 delivered the baseline contracts. Phase 3 review is pending. |
 | 4. Content management and models | Implement Markdown parsing and serialization, D1 migrations and repositories, and fixture content | 3 | Markdown round-trips and storage rejects duplicate identities and invalid references | Vitest fixtures and local D1 integration | Not started |
 | 5. Public website UI | Build homepage, navigation, themes, and responsive and accessible layouts | 4 | Topics and subtopics are browsable without an account (PUB-01, PUB-04) | Playwright on desktop and mobile, keyboard checks | Not started |
 | 6. Problem and solution pages | Render statements and multiple solutions with Shiki, copy controls, and complexity | 4, 5 | Stable problem pages display validated content and language solutions (PUB-01, PUB-02) | Render fixtures, test copy and escaped code | Not started |

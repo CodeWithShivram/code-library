@@ -40,7 +40,9 @@ describe('Worker entry point', () => {
   });
 
   it('replaces incoming request IDs and generates a different UUID for each request', async () => {
-    const first = await worker.default.fetch(url + '/health', { headers: { 'X-Request-Id': 'provided-by-client' } });
+    const first = await worker.default.fetch(url + '/health', {
+      headers: { 'X-Request-Id': 'provided-by-client' },
+    });
     const second = await worker.default.fetch(url + '/health');
     const id = first.headers.get('X-Request-Id');
     expect(id).toMatch(/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/);
@@ -49,7 +51,9 @@ describe('Worker entry point', () => {
   });
 
   it('allows the configured origin without credentialed CORS', async () => {
-    const response = await worker.default.fetch(url + '/health', { headers: { Origin: adminOrigin } });
+    const response = await worker.default.fetch(url + '/health', {
+      headers: { Origin: adminOrigin },
+    });
     expect(response.status).toBe(200);
     expect(response.headers.get('Access-Control-Allow-Origin')).toBe(adminOrigin);
     expect(response.headers.get('Access-Control-Allow-Credentials')).toBeNull();
@@ -57,20 +61,33 @@ describe('Worker entry point', () => {
   });
 
   it('rejects an unconfigured origin without granting CORS access', async () => {
-    const response = await worker.default.fetch(url + '/health', { headers: { Origin: 'https://example.com' } });
+    const response = await worker.default.fetch(url + '/health', {
+      headers: { Origin: 'https://example.com' },
+    });
     expect(response.status).toBe(403);
     expect(response.headers.get('Access-Control-Allow-Origin')).toBeNull();
-    expect(await response.json()).toMatchObject({ success: false, error: { code: 'ORIGIN_FORBIDDEN' } });
+    expect(await response.json()).toMatchObject({
+      success: false,
+      error: { code: 'ORIGIN_FORBIDDEN' },
+    });
   });
 
   it('answers allowed preflights with bounded methods and headers', async () => {
     const response = await worker.default.fetch(url + '/api/v1/health', {
       method: 'OPTIONS',
-      headers: { Origin: adminOrigin, 'Access-Control-Request-Method': 'GET', 'Access-Control-Request-Headers': 'Content-Type, X-Arbitrary' },
+      headers: {
+        Origin: adminOrigin,
+        'Access-Control-Request-Method': 'GET',
+        'Access-Control-Request-Headers': 'Content-Type, X-Arbitrary',
+      },
     });
     expect(response.status).toBe(204);
     expect(response.headers.get('Access-Control-Allow-Origin')).toBe(adminOrigin);
-    expect(response.headers.get('Access-Control-Allow-Methods')?.split(/,\s*/)).toEqual(['GET', 'HEAD', 'OPTIONS']);
+    expect(response.headers.get('Access-Control-Allow-Methods')?.split(/,\s*/)).toEqual([
+      'GET',
+      'HEAD',
+      'OPTIONS',
+    ]);
     expect(response.headers.get('Access-Control-Allow-Headers')).toBe('Content-Type');
     expect(await response.text()).toBe('');
   });
@@ -103,7 +120,10 @@ describe('request handling in workerd', () => {
       body: 'x'.repeat(MAX_BODY_BYTES + 1),
     });
     expect(response.status).toBe(413);
-    expect(await response.json()).toMatchObject({ success: false, error: { code: 'PAYLOAD_TOO_LARGE' } });
+    expect(await response.json()).toMatchObject({
+      success: false,
+      error: { code: 'PAYLOAD_TOO_LARGE' },
+    });
   });
 
   it('bounds streamed bodies that have no content length', async () => {
@@ -123,7 +143,9 @@ describe('request handling in workerd', () => {
   it('returns a sanitized 500 and logs only request metadata', async () => {
     const events: unknown[] = [];
     const fixture = createApp((event) => events.push(event));
-    fixture.post('/failure', () => { throw new Error('fixture private stack detail'); });
+    fixture.post('/failure', () => {
+      throw new Error('fixture private stack detail');
+    });
     const response = await fixture.request(url + '/failure?code=fixture-query-value', {
       method: 'POST',
       headers: { Authorization: 'Bearer fixture-header-value', Cookie: 'session=fixture-cookie' },
@@ -135,17 +157,21 @@ describe('request handling in workerd', () => {
       error: { code: 'INTERNAL_ERROR', message: 'The request could not be completed.' },
       requestId: response.headers.get('X-Request-Id'),
     });
-    expect(events).toEqual([{
-      event: 'http_request',
-      requestId: response.headers.get('X-Request-Id'),
-      method: 'POST',
-      status: 500,
-      durationMs: expect.any(Number),
-    }]);
+    expect(events).toEqual([
+      {
+        event: 'http_request',
+        requestId: response.headers.get('X-Request-Id'),
+        method: 'POST',
+        status: 500,
+        durationMs: expect.any(Number),
+      },
+    ]);
   });
 
   it('fails safely when production settings are invalid', async () => {
-    const response = await fixtureApp().request(url + '/health', undefined, { APP_ENV: 'production' });
+    const response = await fixtureApp().request(url + '/health', undefined, {
+      APP_ENV: 'production',
+    });
     expect(response.status).toBe(503);
     expect(await response.json()).toMatchObject({
       success: false,
@@ -157,11 +183,13 @@ describe('request handling in workerd', () => {
 describe('environment validation', () => {
   it('defaults to local development and accepts explicit production HTTPS URLs', () => {
     expect(readEnvironment()).toMatchObject({ environment: 'development', adminOrigin });
-    expect(readEnvironment({
-      APP_ENV: 'production',
-      ADMIN_ORIGIN: 'https://admin.example.com/',
-      PUBLIC_WEBSITE_URL: 'https://example.com/code-library/',
-    })).toMatchObject({ environment: 'production', adminOrigin: 'https://admin.example.com' });
+    expect(
+      readEnvironment({
+        APP_ENV: 'production',
+        ADMIN_ORIGIN: 'https://admin.example.com/',
+        PUBLIC_WEBSITE_URL: 'https://example.com/code-library/',
+      }),
+    ).toMatchObject({ environment: 'production', adminOrigin: 'https://admin.example.com' });
   });
 
   it.each([

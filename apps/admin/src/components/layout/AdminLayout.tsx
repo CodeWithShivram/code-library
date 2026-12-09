@@ -1,6 +1,18 @@
+import { APPLICATION_NAME } from '@code-library/shared/constants';
 import {
-  BookOpen, ChevronRight, CodeXml, FilePlus2, FileText, History, LayoutDashboard,
-  ListTree, Menu, RadioTower, Settings, Upload, X,
+  BookOpen,
+  ChevronRight,
+  CodeXml,
+  FilePlus2,
+  FileText,
+  History,
+  LayoutDashboard,
+  ListTree,
+  Menu,
+  RadioTower,
+  Settings,
+  Upload,
+  X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
@@ -33,7 +45,10 @@ export function AdminLayout() {
 
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[15rem_minmax(0,1fr)] md:grid-rows-[auto_1fr]">
-      <a href="#main-content" className="sr-only z-10 rounded-lg bg-panel px-4 py-2 focus:not-sr-only focus:absolute focus:top-3 focus:left-3">
+      <a
+        href="#main-content"
+        className="sr-only z-10 rounded-lg bg-panel px-4 py-2 focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
+      >
         Skip to content
       </a>
       <header className="flex min-h-16 flex-wrap items-center justify-between gap-3 border-b border-line bg-panel px-4 py-3 sm:px-8 md:col-start-2 md:row-start-1">
@@ -49,10 +64,13 @@ export function AdminLayout() {
             {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
             <span className="sr-only">{menuOpen ? 'Close navigation' : 'Open navigation'}</span>
           </button>
-          <span className="font-semibold md:hidden">CodeLibrary</span>
+          <span className="font-semibold md:hidden">{APPLICATION_NAME}</span>
           <span className="hidden text-sm font-medium md:inline">Admin workspace</span>
         </div>
-        <Link to="/login" className="inline-flex items-center gap-1 rounded text-sm font-medium text-accent">
+        <Link
+          to="/login"
+          className="inline-flex items-center gap-1 rounded text-sm font-medium text-accent"
+        >
           Sign in <ChevronRight size={16} aria-hidden="true" />
         </Link>
       </header>
@@ -67,7 +85,7 @@ export function AdminLayout() {
         }}
       >
         <div className="hidden min-h-16 items-center gap-2.5 border-b border-line px-5 font-semibold md:flex">
-          <CodeXml size={21} className="text-accent" aria-hidden="true" /> CodeLibrary
+          <CodeXml size={21} className="text-accent" aria-hidden="true" /> {APPLICATION_NAME}
         </div>
         <nav aria-label="Admin navigation" className="grid gap-1 p-3 md:py-5">
           {navigation.map(({ path, label, icon: Icon }) => (
@@ -88,7 +106,12 @@ export function AdminLayout() {
           ))}
         </nav>
       </aside>
-      <main id="main-content" ref={main} tabIndex={-1} className="min-w-0 p-4 py-7 sm:p-8 md:col-start-2 md:row-start-2">
+      <main
+        id="main-content"
+        ref={main}
+        tabIndex={-1}
+        className="min-w-0 p-4 py-7 sm:p-8 md:col-start-2 md:row-start-2"
+      >
         <div className="mx-auto max-w-6xl">
           <Outlet />
         </div>

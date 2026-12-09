@@ -1,0 +1,10 @@
+package-lock.json
+**/node_modules/
+**/dist/
+**/.astro/
+**/.wrangler/
+**/.vite/
+**/.cache/
+**/coverage/
+**/playwright-report/
+**/test-results/

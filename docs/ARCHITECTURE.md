@@ -12,12 +12,14 @@ The following responsibilities and flows describe the target architecture.
 | `apps/web` | Astro, TypeScript, and Tailwind CSS. Render published Markdown with Astro and Remark, highlight code with Shiki, and build a Pagefind index from generated HTML. |
 | `apps/admin` | React, Vite, TypeScript, Tailwind CSS, and Monaco Editor. Render editing and publishing screens and call the admin API. |
 | `apps/api` | Cloudflare Worker for auth, draft CRUD, publishing, and deployment reconciliation. Bind D1 and use Octokit server-side. |
-| `packages/shared` | Zod validators and inferred TypeScript types shared by the Worker and build-time content readers. |
-| `packages/config` | Shared project tooling configuration as needed. |
+| `packages/shared` | Browser-safe ESM with Zod schemas, inferred types, and constants. Web uses branding and a description schema, admin uses branding, and the Worker uses API types and defaults. |
+| `packages/config` | Shared TypeScript base and reusable ESLint and Prettier configurations. Astro keeps its framework-specific strict preset. |
 | `content/topics`, `content/subtopics`, `content/problems` | Only approved Markdown meant for public release. |
 | `docs`, `scripts`, `tests`, `.github/workflows` | Project records, repo tooling, cross-workspace checks, and GitHub Actions CI/CD. |
 
-Use one root npm lockfile. GitHub Pages serves the static web build. Cloudflare
+Use one root npm lockfile. Shared package exports resolve to TypeScript sources
+in app builds, development, and tests. The shared build also emits JavaScript
+and declarations in its own ignored `dist/`. GitHub Pages serves the static web build. Cloudflare
 Pages serves the admin SPA. For a free provider hostname and first-party session
 cookies, route production admin `/api/*` through a thin same-origin Pages
 Function to a Worker service binding. Keep the Worker off public routes. Scope

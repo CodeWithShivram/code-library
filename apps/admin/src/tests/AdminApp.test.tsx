@@ -6,7 +6,11 @@ import { ErrorBoundary } from '../app/ErrorBoundary';
 import { readAdminEnvironment } from '../lib/environment';
 
 function renderRoute(path = '/') {
-  return render(<MemoryRouter initialEntries={[path]}><AdminApp /></MemoryRouter>);
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <AdminApp />
+    </MemoryRouter>,
+  );
 }
 
 describe('admin routes', () => {
@@ -15,7 +19,13 @@ describe('admin routes', () => {
     expect(await screen.findByRole('heading', { name: 'Dashboard' })).toBeVisible();
     expect(screen.getByRole('navigation', { name: 'Admin navigation' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('aria-current', 'page');
-    for (const metric of ['Total topics', 'Total subtopics', 'Total problems', 'Draft problems', 'Published problems']) {
+    for (const metric of [
+      'Total topics',
+      'Total subtopics',
+      'Total problems',
+      'Draft problems',
+      'Published problems',
+    ]) {
       expect(screen.getByText(metric)).toBeVisible();
     }
     expect(screen.getAllByText('Unavailable')).toHaveLength(5);
@@ -54,7 +64,12 @@ it('shows a safe recovery screen when rendering fails', () => {
     throw new Error('Private failure detail');
   }
 
-  render(<ErrorBoundary><Broken /></ErrorBoundary>, { onCaughtError() {} });
+  render(
+    <ErrorBoundary>
+      <Broken />
+    </ErrorBoundary>,
+    { onCaughtError() {} },
+  );
   expect(screen.getByRole('alert')).toHaveTextContent('The admin workspace could not load');
   expect(screen.getByRole('button', { name: 'Reload page' })).toBeVisible();
   expect(screen.queryByText('Private failure detail')).not.toBeInTheDocument();
@@ -63,12 +78,20 @@ it('shows a safe recovery screen when rendering fails', () => {
 describe('public environment configuration', () => {
   it('defaults to a same-origin API and accepts loopback and HTTPS', () => {
     expect(readAdminEnvironment(undefined).apiBaseUrl).toBe('/api');
-    expect(readAdminEnvironment('http://localhost:8787/api/').apiBaseUrl).toBe('http://localhost:8787/api');
-    expect(readAdminEnvironment('https://example.com/api/').apiBaseUrl).toBe('https://example.com/api');
+    expect(readAdminEnvironment('http://localhost:8787/api/').apiBaseUrl).toBe(
+      'http://localhost:8787/api',
+    );
+    expect(readAdminEnvironment('https://example.com/api/').apiBaseUrl).toBe(
+      'https://example.com/api',
+    );
   });
 
-  it.each(['//example.com/api', 'http://example.com/api', 'https://user:pass@example.com', 'https://example.com?key=demo'])(
-    'rejects unsupported or unsafe values (%s)',
-    (value) => expect(() => readAdminEnvironment(value)).toThrow(/VITE_ADMIN_API_BASE_URL/),
+  it.each([
+    '//example.com/api',
+    'http://example.com/api',
+    'https://user:pass@example.com',
+    'https://example.com?key=demo',
+  ])('rejects unsupported or unsafe values (%s)', (value) =>
+    expect(() => readAdminEnvironment(value)).toThrow(/VITE_ADMIN_API_BASE_URL/),
   );
 });
