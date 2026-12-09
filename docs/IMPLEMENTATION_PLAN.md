@@ -11,7 +11,7 @@ the scope and the [handoff](HANDOFF.md) records verification.
 | 4. Search and filters | Pagefind search and topic, subtopic, difficulty, and tag filters | Planned |
 | 5. Admin authentication and content management | GitHub sign-in for one account, server-side sessions, and simple Markdown editing forms | Local admin implemented. GitHub sign-in verified. |
 | 6. Bulk upload and publishing | Bounded Markdown uploads, validation with exact conflict checks, and publishing approved content to GitHub | Local preview and saving implemented. Publisher App read access verified. Live writes are disabled pending approval. |
-| 7. Testing and free deployment | Cover critical flows, verify Linux CI, and release the approved apps within free-tier limits | Planned |
+| 7. Testing and free deployment | Cover critical flows and deploy approved apps within free-tier limits | Public Pages workflow prepared locally. GitHub setup and push approval pending. Admin and Worker hosting planned. |
 
 ## Phase 1 release audit
 

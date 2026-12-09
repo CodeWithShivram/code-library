@@ -242,3 +242,11 @@ the target repository with Contents access. Keep `GITHUB_PUBLISH_ENABLED=false`
 until writes receive explicit approval. Publishing then needs Contents write,
 an on-screen confirmation, and a matching branch head. A hosted Worker also
 needs a real session D1 binding and same-origin HTTPS proxy.
+
+## Public GitHub Pages preparation
+
+The workflow builds and uploads the public Astro artifact on matching
+`main` pushes. The local production build verified 25 pages, canonical URLs,
+the sitemap, and Pagefind under `/code-library/`. The admin build also
+passed locally. First deployment awaits the Pages source setting and push
+approval. See the [deployment settings](DEPLOYMENT.md#github-pages).
