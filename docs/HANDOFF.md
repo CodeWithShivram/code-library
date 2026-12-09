@@ -243,10 +243,22 @@ until writes receive explicit approval. Publishing then needs Contents write,
 an on-screen confirmation, and a matching branch head. A hosted Worker also
 needs a real session D1 binding and same-origin HTTPS proxy.
 
-## Public GitHub Pages preparation
+## Public GitHub Pages and Cloudflare admin
 
 The workflow builds and uploads the public Astro artifact on matching
 `main` pushes. The local production build verified 25 pages, canonical URLs,
 the sitemap, and Pagefind under `/code-library/`. The admin build also
-passed locally. First deployment awaits the Pages source setting and push
-approval. See the [deployment settings](DEPLOYMENT.md#github-pages).
+passed locally. The public site is live at
+`https://codewithshivram.github.io/code-library/`. See the
+[deployment settings](DEPLOYMENT.md).
+
+The admin Pages Function forwards `/api/*` to the private production Worker.
+The admin build, Pages Function bundle, Worker dry run, and local proxy cookie
+check passed. The approved Pages and D1 resources were created and
+`0001_admin_sessions.sql` applied to production D1. Cloudflare assigned
+`code-library-admin.pages.dev` to the Pages project. The admin and private
+Worker are deployed. The authorized account holder verified production GitHub
+sign-in, catalog access, and logout. The Publisher App's Contents read and
+write permission was verified for `CodeWithShivram/code-library` only.
+Production publishing is enabled for confirmed administrator actions.
+The first manual publication is pending.

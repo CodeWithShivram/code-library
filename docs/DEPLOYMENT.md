@@ -30,11 +30,11 @@ future search client from `BASE_URL` plus `pagefind/pagefind.js` with a single
 slash at the boundary. Pagefind infers the result prefix from that bundle URL.
 [Pagefind search configuration](https://pagefind.app/docs/search-config/)
 
-| Target | Planned release |
-| --- | --- |
-| GitHub Pages | The public website workflow is prepared locally. Enable the GitHub Actions source and approve the push before the first deployment. |
-| Cloudflare Pages | Build the admin Vite workspace from the root lockfile. Serve the SPA and same-origin API proxy. Restrict build triggers to relevant changes and keep previews away from production bindings and OAuth callbacks. |
-| Cloudflare Worker and D1 | Deploy the private Worker with its D1 binding and secret bindings. Rehearse migrations locally, review compatibility with the prior Worker, and verify backup or recovery before applying production changes. |
+| Target                   | Planned release                                                                                                                               |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| GitHub Pages             | The public Astro website is live through GitHub Actions.                                                                                      |
+| Cloudflare Pages         | Admin deployed by direct upload. The production service binding serves the same-origin API. |
+| Cloudflare Worker and D1 | Private Worker deployed with the production D1 binding and session migration applied. |
 
 Use a public GitHub repository for Pages on GitHub Free. Set minimal job
 permissions and give the deployment job only the permissions needed to promote
@@ -64,9 +64,14 @@ Build from the repository root with `npm run build:admin`. The output is
 `apps/admin/dist/`. When deployment is approved, use Cloudflare Pages' SPA
 fallback to serve `index.html` for direct requests such as `/problems/new`.
 Keep the output free of a top-level `404.html` and let React Router render
-the client-side not-found route. Reserve `/api/*` for the future same-origin
-Worker proxy and keep API requests out of the SPA fallback.
+the client-side not-found route. The Pages Function forwards `/api/*` through a
+production service binding and requires the canonical admin origin.
 [Cloudflare Pages SPA routing](https://developers.cloudflare.com/pages/configuration/serving-pages/#single-page-application-spa-rendering)
 
-The admin uses the same-origin `/api` route. Keep OAuth and Publisher App
-credentials in server-side secrets.
+The admin login URL is `https://code-library-admin.pages.dev/login`.
+The GitHub OAuth callback URL is
+`https://code-library-admin.pages.dev/api/auth/github/callback`.
+Set `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET`, and
+`GITHUB_APP_PRIVATE_KEY` as Worker secrets. The production Worker uses
+`CONTENT_SOURCE=github` and `GITHUB_PUBLISH_ENABLED=true`. Publishing requires
+the authorized administrator's confirmation and a matching GitHub branch head.

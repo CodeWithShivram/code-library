@@ -1,0 +1,19 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "code-library-admin",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-01",
+  "env": {
+    "production": {
+      "vars": {
+        "ADMIN_ORIGIN": "https://code-library-admin.pages.dev",
+      },
+      "services": [
+        {
+          "binding": "ADMIN_API",
+          "service": "code-library-api-production",
+        },
+      ],
+    },
+  },
+}

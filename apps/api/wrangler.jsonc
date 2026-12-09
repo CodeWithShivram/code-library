@@ -27,4 +27,37 @@
     "CONTENT_SOURCE": "local",
     "GITHUB_PUBLISH_ENABLED": "false",
   },
+  "env": {
+    "production": {
+      "name": "code-library-api-production",
+      "workers_dev": false,
+      "preview_urls": false,
+      "d1_databases": [
+        {
+          "binding": "ADMIN_DB",
+          "database_name": "codelibrary-admin-production",
+          "database_id": "e85a2199-993b-4866-8829-53667a1e30c6",
+        },
+      ],
+      "vars": {
+        "APP_ENV": "production",
+        "APP_NAME": "CodeLibrary API",
+        "API_VERSION": "v1",
+        "ADMIN_ORIGIN": "https://code-library-admin.pages.dev",
+        "PUBLIC_WEBSITE_URL": "https://codewithshivram.github.io/code-library/",
+        "AUTHORIZED_GITHUB_ACCOUNT_ID": "84830058",
+        "CONTENT_SOURCE": "github",
+        "GITHUB_APP_ID": "6118282",
+        "GITHUB_INSTALLATION_ID": "190509876",
+        "GITHUB_PUBLISH_ENABLED": "true",
+      },
+      "secrets": {
+        "required": [
+          "GITHUB_OAUTH_CLIENT_ID",
+          "GITHUB_OAUTH_CLIENT_SECRET",
+          "GITHUB_APP_PRIVATE_KEY",
+        ],
+      },
+    },
+  },
 }
