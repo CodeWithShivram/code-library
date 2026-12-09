@@ -37,7 +37,7 @@ and Worker. The root scripts run TypeScript, Vitest, ESLint, Prettier, builds,
 and local Playwright checks. Validation passed with 25 shared unit tests,
 22 Worker runtime tests, 10 admin component tests, 5 Chromium browser tests,
 and 4 Worker HTTP smoke tests. A clean root lockfile install reproduced the
-type checks and builds. Step 1.8 is complete locally. Step 1.9 is pending.
+type checks and builds. Step 1.8 is complete in `e972aa0`.
 
 ## Phase 1 release audit
 
@@ -49,7 +49,10 @@ type checks and builds. Step 1.8 is complete locally. Step 1.9 is pending.
 | Admin foundation | Builds, type-checks, and passes 10 tests. Committed locally. |
 | Worker foundation | Step 1.7 implemented, verified, and committed locally. |
 | Shared contracts and testing infrastructure | Step 1.8 verified locally. All 66 tests passed, including browser and HTTP smoke coverage. |
-| GitHub and release | The local `origin/main` reference is at `3b51e3a`. The release gate remains open pending the Step 1.9 audit. |
+| Clean installation and builds | Step 1.9 passed. A clean, engine-strict install reproduced shared JavaScript and declarations, the Astro site and Pagefind index, the admin SPA, and the Worker dry-run bundle. |
+| Quality and security | Step 1.9 passed. All 66 unique tests, checks, lint, formatting, and credential scans passed. Both npm audits reported zero known vulnerabilities. |
+| Documentation | Step 1.9 passed. The reviewed documents describe the local foundations and planned features. All 32 internal documentation links and their anchors resolved. |
+| GitHub and release | The local Phase 1 audit passed on 2026-12-09. GitHub `main` matched the local tracking ref at `3b51e3a`. Push approval and Linux execution remain pending. |
 
 Reuse [requirements](REQUIREMENTS.md) and [architecture](ARCHITECTURE.md) for
 Phase 2 acceptance review. Carry the verified shared schemas and tests into

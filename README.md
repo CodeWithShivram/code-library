@@ -33,7 +33,8 @@ health and version endpoints. `packages/shared/` exports TypeScript and Zod
 contracts for all three apps. `packages/config/` holds reusable TypeScript,
 ESLint, and Prettier configurations. `content/` is reserved for published Markdown.
 
-The Phase 1 release gate remains open for the Step 1.9 audit.
+The Step 1.9 local Phase 1 audit passed on Windows. GitHub push approval and
+Linux CI verification are pending.
 See the [audit status](docs/IMPLEMENTATION_PLAN.md#phase-1-release-audit).
 
 ## Local development

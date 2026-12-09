@@ -2,9 +2,9 @@
 
 ## Current baseline
 
-- Step 1.8 completes the baseline shared and configuration workspaces and
-  local browser and HTTP smoke tests alongside the web, admin, and Worker
-  workspaces. Production content and workflows remain pending.
+- Step 1.9 passed the final local Phase 1 audit on Windows on 2026-12-09.
+  The five workspaces cover the web, admin, Worker, shared contracts, and
+  shared tooling. Production content and workflows remain pending.
 - The verified environment uses Node.js 26.13.1, npm 11.20.0, and Astro
   7.4.14 from the root lockfile. The current Node engine requirement is
   `>=22.23.4`. Keep dependencies and the toolchain stable until compatibility
@@ -134,9 +134,46 @@ All are pinned in the web workspace, with one root lockfile.
   active credentials in the proposed changes. Local credentials, runtime
   state, and smoke test artifacts are ignored.
 
+## Step 1.9 local release audit
+
+- The audit started from the clean Step 1.8 commit `e972aa0`. Node.js 26.13.1
+  and npm 11.20.0 installed the root lockfile from a tracked-source archive
+  with `npm ci --no-audit --no-fund --engine-strict`. The clean type check
+  and production build passed. npm reported a transitive
+  `node-domexception` deprecation and install-script policy notices for
+  esbuild and workerd. No dependency versions changed.
+- Workspace inventory, shared build and tests, root check, tests, lint,
+  format check, build, Playwright, and Git whitespace validation all exited
+  zero. Astro Check reported zero diagnostics. The 66 unique tests included
+  25 shared, 22 Worker, 10 admin, 5 Chromium, and 4 HTTP smoke tests.
+- Chromium verified the public verification page at `/code-library/`, Shiki
+  highlighting, mobile layout, and a real Pagefind search. Sitemap and canonical
+  URLs used the configured GitHub Pages prefix. The admin SPA rendered the
+  desktop and mobile navigation, dashboard and sign-in placeholders, and
+  direct not-found route. Both pages had zero unexpected browser errors.
+- The local Worker returned HTTP 200 for both health routes and the version
+  route, and 404 for `/nonexistent`. Live checks verified shared response
+  schemas, matching request IDs, security headers, exact-origin CORS, the
+  16 KiB limit, and metadata-only request logs. The runtime suite covers
+  streamed body limits and sanitized internal errors.
+- Both npm advisory scans reported zero vulnerabilities. The credential
+  pattern scan covered tracked source, prospective snapshots and reachable
+  history, including the six existing outgoing commits. Only verified
+  dummy URL fixtures matched. A separate scan found no credential patterns
+  in 29 web and admin production artifacts. The previously exposed OAuth
+  credential was revoked per the owner's confirmation.
+- Exact import casing, workspace exports, dependency relationships, and
+  root script syntax passed static portability checks. The Chromium suite
+  ran on Windows. Linux execution remains pending because there was no
+  usable local Linux runner.
+- The read-only GitHub query returned `3b51e3a901c3f499fa3924b8edfb8124bb722098`
+  for `refs/heads/main`, matching the local tracking reference. Push requires
+  explicit approval. No deployment or GitHub configuration change occurred.
+
 ## Open items
 
-- Keep the Phase 1 release gate open. Step 1.9 awaits a separate audit.
+- The local Phase 1 gate passed. Obtain explicit approval before pushing
+  `main` and verify the Linux runner when CI work is approved.
 - The admin API client, server-side authentication, content workflows, and
   configuration of Cloudflare Pages remain planned.
 - Validate the free-tier hostnames, Pages-to-Worker binding, GitHub App
