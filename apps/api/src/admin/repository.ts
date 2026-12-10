@@ -11,7 +11,7 @@ type Repository = {
 export class CatalogError extends Error {
   constructor(
     message: string,
-    readonly status: 400 | 403 | 409 | 502 | 503,
+    readonly status: 400 | 403 | 409 | 422 | 429 | 502 | 503,
   ) {
     super(message);
   }

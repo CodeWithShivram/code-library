@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
+import { aiImportRequestSchema } from '@code-library/shared/ai-import';
 import {
   catalogChangesSchema,
   catalogPath,
@@ -12,6 +13,7 @@ import {
   type CatalogEntry,
 } from '@code-library/shared/catalog';
 import { authorizeMutation, sessionFor } from './auth';
+import { generateImport } from './ai-import';
 import { CatalogError, openRepository, type Snapshot } from './repository';
 import type { AdminBindings } from './types';
 
@@ -149,6 +151,17 @@ adminCatalog.get('/catalog/template', async (context) => {
   });
 });
 
+adminCatalog.post('/catalog/import-ai', async (context) => {
+  const input = aiImportRequestSchema.safeParse(await context.req.json().catch(() => null));
+  if (!input.success)
+    return context.json(
+      { error: 'Check the input format, file size and selected languages.' },
+      400,
+    );
+  const snapshot = await openRepository(context.env).read();
+  return context.json(await generateImport(context.env, input.data, readCatalog(snapshot.files)));
+});
+
 adminCatalog.post('/catalog/preview', async (context) => {
   const body: unknown = await context.req.json().catch(() => null);
   if (
@@ -163,6 +176,7 @@ adminCatalog.post('/catalog/preview', async (context) => {
   }
   const snapshot = await openRepository(context.env).read();
   const existing = readCatalog(snapshot.files);
+  const importedAt = new Date().toISOString();
   const results = body.files.map(
     (file: unknown): { name: string; entry?: CatalogEntry; error?: string } => {
       if (
@@ -178,7 +192,12 @@ adminCatalog.post('/catalog/preview', async (context) => {
       }
       const name = file.name.slice(0, 160);
       try {
-        return { name, entry: parseCatalogMarkdown(file.text) };
+        const entry = parseCatalogMarkdown(file.text);
+        return {
+          name,
+          entry:
+            entry.kind === 'problem' ? { ...entry, data: { ...entry.data, importedAt } } : entry,
+        };
       } catch (error) {
         return { name, error: error instanceof Error ? error.message : 'Invalid Markdown.' };
       }

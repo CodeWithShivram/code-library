@@ -77,6 +77,7 @@ const completeProblem = z.strictObject({
   examples: editableFields.examples.min(1),
   constraints: editableFields.constraints.min(1),
   solutions: editableFields.solutions.min(1),
+  importedAt: timestampSchema.optional(),
   ...timestamps,
 });
 

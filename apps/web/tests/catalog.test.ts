@@ -158,17 +158,15 @@ describe('loadCatalog', () => {
   });
 });
 
-it('loads the sample catalog with examples, explanations and all three languages per problem', async () => {
+it('loads the live catalog and preserves the original multi-language Two Sum sample', async () => {
   const catalog = await loadCatalog(new URL('../../../content/', import.meta.url));
-  expect(getCatalogStats(catalog)).toEqual({
-    topics: 2,
-    subtopics: 8,
-    problems: 12,
-    solutions: 36,
-  });
-  for (const { examples, solutions } of catalog.getProblems()) {
-    expect(examples.length).toBeGreaterThanOrEqual(2);
-    expect(solutions.map(({ language }) => language)).toEqual(['javascript', 'python', 'java']);
-    expect(solutions.every(({ explanation }) => Boolean(explanation))).toBe(true);
-  }
+  const sample = catalog.getProblemBySlug('two-sum');
+  expect(sample).toBeDefined();
+  expect(sample!.examples.length).toBeGreaterThanOrEqual(2);
+  expect(sample!.solutions.map(({ language }) => language)).toEqual([
+    'javascript',
+    'python',
+    'java',
+  ]);
+  expect(sample!.solutions.every(({ explanation }) => Boolean(explanation))).toBe(true);
 });

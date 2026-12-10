@@ -12,9 +12,13 @@ export function blankSolution(): Solution {
   };
 }
 
-type Props = { problem: PublishedProblem; onChange(next: PublishedProblem): void };
+type Props = {
+  problem: PublishedProblem;
+  onChange(next: PublishedProblem): void;
+  editListsOnChange?: boolean;
+};
 
-export function ProblemFields({ problem, onChange }: Props) {
+export function ProblemFields({ problem, onChange, editListsOnChange }: Props) {
   function change<K extends keyof PublishedProblem>(key: K, value: PublishedProblem[K]) {
     onChange({ ...problem, [key]: value });
   }
@@ -45,7 +49,22 @@ export function ProblemFields({ problem, onChange }: Props) {
       </label>
       <label>
         Tags (comma-separated)
-        <input name="tags" defaultValue={problem.tags.join(', ')} />
+        <input
+          name="tags"
+          defaultValue={problem.tags.join(', ')}
+          onChange={
+            editListsOnChange
+              ? (event) =>
+                  change(
+                    'tags',
+                    event.target.value
+                      .split(',')
+                      .map((tag) => tag.trim())
+                      .filter(Boolean),
+                  )
+              : undefined
+          }
+        />
       </label>
       <label>
         Problem statement (Markdown)
@@ -63,6 +82,18 @@ export function ProblemFields({ problem, onChange }: Props) {
           rows={4}
           required
           defaultValue={problem.constraints.join('\n')}
+          onChange={
+            editListsOnChange
+              ? (event) =>
+                  change(
+                    'constraints',
+                    event.target.value
+                      .split('\n')
+                      .map((line) => line.trim())
+                      .filter(Boolean),
+                  )
+              : undefined
+          }
         />
       </label>
       <fieldset className="grid gap-3">

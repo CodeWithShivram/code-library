@@ -8,7 +8,7 @@ The loader validates files with the shared Zod schemas.
 | --- | --- |
 | `content/topics/<slug>.md` | `id`, `slug`, `name`, `description`, `displayOrder`, `createdAt`, `updatedAt`. |
 | `content/subtopics/<topic-slug>/<slug>.md` | Topic fields plus `topicId`. The folder matches the parent topic's slug. |
-| `content/problems/<slug>.md` | `id`, `slug`, `title`, `topicId`, `subtopicId`, `difficulty`, `tags`, `examples`, `constraints`, `solutions`, `createdAt`, `updatedAt`. The Markdown body is the problem statement. |
+| `content/problems/<slug>.md` | `id`, `slug`, `title`, `topicId`, `subtopicId`, `difficulty`, `tags`, `examples`, `constraints`, `solutions`, `createdAt`, `updatedAt`. Optional `importedAt` records when the admin prepared the upload preview. The Markdown body is the problem statement. |
 
 Examples have string `input` and `output` fields and an optional Markdown
 `explanation`. Quote inputs or outputs that YAML could read as numbers,

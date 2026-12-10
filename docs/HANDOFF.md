@@ -261,4 +261,23 @@ Worker are deployed. The authorized account holder verified production GitHub
 sign-in, catalog access, and logout. The Publisher App's Contents read and
 write permission was verified for `CodeWithShivram/code-library` only.
 Production publishing is enabled for confirmed administrator actions.
-The first manual publication is pending.
+An administrator published `contains-duplicate.md` to GitHub `main`.
+
+## AI-assisted problem import
+
+The local admin includes **Import with AI**. Gemini prepares editable
+drafts, while the existing catalog preview checks file conflicts and validates
+the batch. Local Chromium verification covered DOCX extraction, editable
+fixture drafts, duplicate blocking, and rejected signed-out requests. The
+admin build, Worker dry run, and 70 workspace tests passed.
+Set `GEMINI_API_KEY` in the ignored `apps/api/.dev.vars` file and restart
+Wrangler. `GEMINI_MODEL` optionally overrides the default `gemini-3.5-flash-lite`.
+Use an AI Studio free-tier project for quota and billing limits.
+The live Gemini smoke test returned two schema-valid drafts and six
+solutions. Nested array limits are enforced by Zod in the Worker to fit
+Gemini's structured-output grammar budget. The production admin route is
+`https://code-library-admin.pages.dev/import-ai`. The production Worker
+uses its own Gemini secret binding.
+Markdown and AI upload previews show the import timestamp in browser-local
+`DD-MM-YY HH:mm` format. Saved imports retain that timestamp in Markdown and
+show it in the admin Problems list.

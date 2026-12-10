@@ -1,12 +1,114 @@
 import { exports as worker } from 'cloudflare:workers';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import metadata from '../package.json';
+import { generateImport } from '../src/admin/ai-import';
 import { createApp, MAX_BODY_BYTES } from '../src/app';
 import { readEnvironment } from '../src/config/environment';
 
 const url = 'http://127.0.0.1:8787';
 const adminOrigin = 'http://127.0.0.1:5173';
 const fixtureApp = () => createApp(() => {});
+
+it('validates a multi-problem Gemini import, reuses taxonomy and labels source code', async () => {
+  const now = new Date().toISOString();
+  const topic = {
+    id: crypto.randomUUID(),
+    slug: 'algorithms',
+    name: 'Algorithms',
+    description: 'Algorithms',
+    displayOrder: 0,
+    createdAt: now,
+    updatedAt: now,
+  };
+  const subtopic = {
+    ...topic,
+    id: crypto.randomUUID(),
+    topicId: topic.id,
+    slug: 'math',
+    name: 'Math',
+  };
+  const code = 'function double(n) {\n  return n * 2;\n}\n';
+  const draft = {
+    title: 'Double an integer',
+    slug: 'double-an-integer',
+    topic: { name: 'Algorithms', description: '' },
+    subtopic: { name: 'Math', description: '' },
+    difficulty: 'easy',
+    statement: 'Return twice the input integer.',
+    examples: [{ input: '3', output: '6', explanation: '' }],
+    constraints: ['The input is an integer.'],
+    tags: ['math'],
+    extracted: ['title', 'statement'],
+    solutions: [
+      {
+        language: 'javascript',
+        sourceCode: code,
+        extracted: true,
+        explanation: 'Multiply by two.',
+        timeComplexity: 'O(1)',
+        spaceComplexity: 'O(1)',
+      },
+    ],
+  };
+  const fakeGemini = vi
+    .fn<typeof fetch>()
+    .mockResolvedValueOnce(
+      Response.json({
+        candidates: [
+          {
+            finishReason: 'STOP',
+            content: {
+              parts: [
+                {
+                  text: JSON.stringify({
+                    problems: [
+                      draft,
+                      {
+                        ...draft,
+                        title: 'Triple an integer',
+                        slug: 'triple-an-integer',
+                        statement: 'Return three times the input integer.',
+                        solutions: [
+                          { ...draft.solutions[0], sourceCode: code.replace('* 2', '* 3') },
+                        ],
+                      },
+                    ],
+                  }),
+                },
+              ],
+            },
+          },
+        ],
+      }),
+    )
+    .mockResolvedValueOnce(new Response(null, { status: 429 }));
+  vi.stubGlobal('fetch', fakeGemini);
+  const env = { GEMINI_API_KEY: 'test-fixture' };
+  const input = {
+    mode: 'both',
+    languages: ['javascript'],
+    input: { kind: 'text', text: `${draft.statement}\n${code}` },
+  } as const;
+  const request = { ...input, languages: [...input.languages] };
+  try {
+    const imported = await generateImport(env, request, [
+      { kind: 'topic', path: 'content/topics/algorithms.md', data: topic },
+      { kind: 'subtopic', path: 'content/subtopics/algorithms/math.md', data: subtopic },
+    ]);
+    expect(imported.topics).toEqual([]);
+    expect(imported.subtopics).toEqual([]);
+    expect(imported.problems).toHaveLength(2);
+    expect(imported.problems[0]).toMatchObject({
+      problem: { topicId: topic.id, subtopicId: subtopic.id, solutions: [{ sourceCode: code }] },
+      sourceFields: ['statement'],
+      sourceLanguages: ['javascript'],
+    });
+    expect(imported.problems[1]).toMatchObject({ sourceFields: [], sourceLanguages: [] });
+    await expect(generateImport(env, request, [])).rejects.toMatchObject({ status: 429 });
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
 
 describe('Worker entry point', () => {
   it.each(['/health', '/api/v1/health'])('reports availability at %s', async (path) => {

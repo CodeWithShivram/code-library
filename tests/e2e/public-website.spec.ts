@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { loadCatalog } from '../../apps/web/src/lib/catalog.server';
+import { getCatalogStats, loadCatalog } from '../../apps/web/src/lib/catalog.server';
 
 const base = (process.env.CODELIBRARY_BASE_PATH?.trim() || '/').replace(/\/$/, '');
 const web = `http://127.0.0.1:14321${base}`;
@@ -17,7 +17,8 @@ test('shows the homepage and follows the directory link', async ({ page, request
   await expect(page.getByRole('heading', { name: 'Learn. Code. Master.' })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Main navigation' })).toBeVisible();
   const stats = page.getByRole('definition');
-  await expect(stats).toHaveText(['2', '8', '12', '36']);
+  const { topics, subtopics, problems, solutions } = getCatalogStats(catalog);
+  await expect(stats).toHaveText([topics, subtopics, problems, solutions].map(String));
   await expect(page.getByRole('heading', { name: 'Featured problems' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Supported languages' })).toBeVisible();
   await page.getByRole('link', { name: 'Browse Problems' }).click();

@@ -6,6 +6,7 @@ import { errorMessage, useSession } from '../lib/admin-api';
 import { CatalogPage } from '../pages/CatalogPage';
 import Dashboard from '../pages/Dashboard';
 import { UploadPage } from '../pages/UploadPage';
+import { AiImportPage } from '../pages/AiImportPage';
 
 function SignIn({ configured }: { configured: boolean }) {
   const [params] = useSearchParams();
@@ -73,6 +74,7 @@ export function AdminRoutes() {
         <Route path="subtopics" element={<CatalogPage key="subtopic" kind="subtopic" />} />
         <Route path="problems" element={<CatalogPage key="problem" kind="problem" />} />
         <Route path="upload" element={<UploadPage />} />
+        <Route path="import-ai" element={<AiImportPage />} />
         <Route
           path="*"
           element={

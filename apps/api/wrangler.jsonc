@@ -50,12 +50,14 @@
         "GITHUB_APP_ID": "6118282",
         "GITHUB_INSTALLATION_ID": "190509876",
         "GITHUB_PUBLISH_ENABLED": "true",
+        "GEMINI_MODEL": "gemini-3.5-flash-lite",
       },
       "secrets": {
         "required": [
           "GITHUB_OAUTH_CLIENT_ID",
           "GITHUB_OAUTH_CLIENT_SECRET",
           "GITHUB_APP_PRIVATE_KEY",
+          "GEMINI_API_KEY",
         ],
       },
     },

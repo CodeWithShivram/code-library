@@ -12,6 +12,8 @@ export type AdminBindings = ApiBindings & {
   GITHUB_INSTALLATION_ID?: string;
   GITHUB_APP_PRIVATE_KEY?: string;
   GITHUB_PUBLISH_ENABLED?: string;
+  GEMINI_API_KEY?: string;
+  GEMINI_MODEL?: string;
 };
 export type AdminContext = Context<{ Bindings: AdminBindings }>;
 export type Session = { accountId: number; login: string; csrf: string };

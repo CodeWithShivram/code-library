@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { useOutletContext } from 'react-router';
 import { blankSolution, ProblemFields } from '../components/ProblemFields';
 import { PageHeading } from '../components/ui/PageHeading';
+import { ProblemTimestamp } from '../components/ui/ProblemTimestamp';
 import { errorMessage, useCatalog, useSaveCatalog } from '../lib/admin-api';
 
 const labels = { topic: 'Topics', subtopic: 'Subtopics', problem: 'Problems' };
@@ -319,6 +320,12 @@ export function CatalogPage({ kind }: { kind: Kind }) {
               <div className="min-w-0">
                 <p className="font-semibold">{nameOf(record)}</p>
                 <p className="break-all text-sm text-muted">{record.path}</p>
+                {record.kind === 'problem' && (
+                  <ProblemTimestamp
+                    timestamp={record.data.importedAt ?? record.data.createdAt}
+                    label={record.data.importedAt ? 'Imported' : 'Created'}
+                  />
+                )}
               </div>
               <div className="flex gap-2">
                 <button

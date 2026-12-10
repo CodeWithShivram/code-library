@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useOutletContext } from 'react-router';
 import { PageHeading } from '../components/ui/PageHeading';
+import { ProblemTimestamp } from '../components/ui/ProblemTimestamp';
 import {
   adminRequest,
   errorMessage,
@@ -131,6 +132,9 @@ export function UploadPage() {
                 {entry ? (entry.kind === 'problem' ? entry.data.title : entry.data.name) : name}
               </h3>
               <p className="text-sm break-all text-muted">{path ?? name}</p>
+              {entry?.kind === 'problem' && entry.data.importedAt && (
+                <ProblemTimestamp timestamp={entry.data.importedAt} label="Imported" />
+              )}
               {error && (
                 <p role="alert" className="mt-2">
                   {error}

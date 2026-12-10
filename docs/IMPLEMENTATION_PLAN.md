@@ -33,3 +33,11 @@ individual problem pages are generated from the public catalog. Problem pages
 show the statement, examples, constraints, highlighted solutions, complexity,
 and previous and next links. Theme and language choices persist locally.
 Search and filters remain Phase 4.
+
+## AI-assisted import
+
+Import drafts from pasted text or supported files, then use the existing
+Markdown preview and confirmation flow. The approved Cloudflare release uses
+a Worker Gemini secret. Live Gemini verification passed with two synthetic
+problems and JavaScript, Python, and Java solutions.
+Upload previews and the admin Problems list display import timestamps.

@@ -11,6 +11,7 @@ const links = [
   ['/subtopics', 'Subtopics'],
   ['/problems', 'Problems'],
   ['/upload', 'Upload'],
+  ['/import-ai', 'Import with AI'],
 ];
 
 export function AdminLayout({ login, csrf }: { login: string; csrf: string }) {

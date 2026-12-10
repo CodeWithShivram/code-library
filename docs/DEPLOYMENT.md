@@ -75,3 +75,6 @@ Set `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET`, and
 `GITHUB_APP_PRIVATE_KEY` as Worker secrets. The production Worker uses
 `CONTENT_SOURCE=github` and `GITHUB_PUBLISH_ENABLED=true`. Publishing requires
 the authorized administrator's confirmation and a matching GitHub branch head.
+
+AI import uses `GEMINI_API_KEY` as a Worker secret and `GEMINI_MODEL` as a Worker
+variable. The production model is `gemini-3.5-flash-lite` on the Gemini free tier.
