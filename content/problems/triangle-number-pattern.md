@@ -22,7 +22,7 @@ solutions:
   - id: b3b4db7b-fc40-4911-9d6e-1c46db6df135
     language: javascript
     sourceCode: |-
-      function tra(n){
+      function printFloydTriangle(n){
           let c=1
           for(let i=1;i<=n;i++){
               for(let j=1;j<=i;j++){
@@ -32,12 +32,12 @@ solutions:
               console.log()
           }
       }
-      tra(6)
+      printFloydTriangle(6)
     explanation: We use nested loops to print numbers in a triangular shape. The outer loop controls the rows, and the inner loop controls the elements per row, incrementing a counter variable at each step.
     timeComplexity: O(n^2)
     spaceComplexity: O(1)
 importedAt: 2026-12-19T14:21:20.031Z
 createdAt: 2026-12-19T14:21:04.179Z
-updatedAt: 2026-12-19T14:21:04.179Z
+updatedAt: 2026-12-19T14:22:31.163Z
 ---
 Write a function that prints a right-angled triangle number pattern up to n rows, where numbers start from 1 and increment continuously.
