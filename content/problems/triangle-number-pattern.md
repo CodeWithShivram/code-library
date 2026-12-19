@@ -38,6 +38,6 @@ solutions:
     spaceComplexity: O(1)
 importedAt: 2026-12-19T14:21:20.031Z
 createdAt: 2026-12-19T14:21:04.179Z
-updatedAt: 2026-12-19T14:22:31.163Z
+updatedAt: 2026-12-19T14:23:10.385Z
 ---
 Write a function that prints a right-angled triangle number pattern up to n rows, where numbers start from 1 and increment continuously.
